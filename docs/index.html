@@ -1,0 +1,2213 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-WJd5UPMlOGCAH+a4IOIYhpEK2pi+RTAExFdQvsqjTHA=' 'sha256-nbP9gYqBsyqmMJhZN0bjbc/mCA6ccGgHA9lZHqa5lv4=' 'sha256-/ZnVCLdF3Z+96a6Wnj6CFOq7DGwyUbQe3l46aWOFvoA=' 'sha256-AY7/QlYeo7Qfd2pelYr69L7M46OgRxg7zRP/xP4QYew=' 'sha256-tAmp3BT0wxqzZokUWgI9xwoT+qNTcSABli3ybM5ri8w=' 'sha256-wt/hU5fjc535OAzHuR2obrH4dNTrcnCRjVBhiBUNZqA=' 'sha256-Otncoj8Ri3vixncJZVGshDVOMmXWTk2+GMw7AoDicZY=' 'sha256-i+iVwhzq36avcjbg/hH9FnsoLsn98p+/myHlC0Z7J68=' 'sha256-zoAe54ouCPOd8JUBwrkPLAfrm418Is67Muqa+JuCeis='; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="TradeDocs 外贸六单合一工作台。一次录入，生成报价单、形式发票、销售合同、商业发票、装箱单和报关资料草稿。支持本地保存和 PDF、Excel 导出。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 42'%3E%3Cpath fill='%232253db' d='M1 10L32 2L40 7L34 32L14 40L5 35Z'/%3E%3Cpath fill='%23fff' d='M13 21L34 15L33 19L13 25ZM13 29L29 24L28 28L13 33Z'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TradeDocs · 外贸六单合一工作台</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#152239;--text:#344358;--muted:#6d7f95;--line:#dfe6ef;--blue:#2263eb;--hover:#f1f6ff;--soft:#eaf2ff;--w:clamp(355px,27vw,428px);font:14px/1.5 "Segoe UI","Microsoft YaHei UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:white;scrollbar-color:#cdd5e1 transparent;scrollbar-width:thin}
+html,body{height:100%;margin:0;overflow:hidden}
+body{display:flex;flex-direction:column;min-width:320px}
+body[data-width=narrow]{--w:318px}
+body[data-width=wide]{--w:clamp(420px,34vw,540px)}
+h1,h2,h3,p{margin:0}
+button,input,textarea,select{font:inherit;color:inherit;min-width:0}
+button{border:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;line-height:1.35;padding:0;background:transparent;white-space:nowrap;transition:background .13s,color .13s,border-color .13s}
+button:hover{color:var(--blue)}
+button:focus-visible,summary:focus-visible{outline:2px solid #5994fd;outline-offset:2px}
+button:disabled{opacity:.42;pointer-events:none}
+.i{display:block;flex-shrink:0;vertical-align:middle}
+em{display:block;height:18px;width:1px;background:var(--line)}
+[hidden]{display:none!important}
+#top,#actions,.brand,#navBar,#documents,#fileStatus,.activeFile,.status,#panelTop .panelHeading,#sections,#toolbar,.previewTitle,.live,.tools,.zoom,.split,.groupTitle,.inline,.upload,.upload label,.tick,.itemTitle,#amount,.warn,#mobile,.modalHead,.modalFoot,.row,.tabs,.entry,.entryActions,.popHead,.actionBar,.splitLine{display:flex;align-items:center}
+#top,#navBar,#toolbar,.groupTitle,#amount,.modalHead,.row,.splitLine{justify-content:space-between}
+#top{height:67px;padding:0 28px 0 25px;flex-shrink:0;border-bottom:1px solid #e8ecf3}
+.brand{gap:9px}
+.brand strong{font:750 24px/1 "Segoe UI",Arial,sans-serif;letter-spacing:-.9px;color:#11233e}
+.brand strong span{color:var(--blue)}
+.subtitle{color:#4d5b70;font-size:15px;line-height:21px;padding-left:17px;border-left:1px solid #d6deea;margin-left:9px;font-weight:500;letter-spacing:.5px}
+#actions{gap:12px}
+#actions em{margin:0 9px 0 1px}
+.nav-action{font-size:14px;color:#39465c;padding:9px 10px;font-weight:500;border-radius:7px}
+.nav-action:hover,.icon-only:hover{color:var(--blue);background:var(--hover)}
+.icon-only{height:31px;min-width:31px;color:#65758a;border-radius:6px}
+#actions .icon-only .i{height:19px;width:19px}
+#actions [data-do=mainMenu]{display:none}
+.primary,.secondary,.soft,.danger,.add{font-weight:500;border-radius:7px;height:37px;padding:0 15px;gap:6px;font-size:13px}
+.primary{color:#fff;background:var(--blue);box-shadow:0 1px 3px #1a53b81a}
+#actions .primary{font-size:14px;padding:0 16px}
+.primary:hover,.primary:active{color:white;background:#154fcb}
+.secondary{background:white;border:1px solid #d8e0eb;color:#3d5069}
+.secondary:hover{border-color:#a9c7fa;background:var(--hover);color:var(--blue)}
+.soft{background:var(--soft);color:#2058c8;padding:0 11px}
+.soft:hover{background:#deebff}
+.danger{background:#ca3a3a;color:white}
+.danger:hover{background:#a42d2d;color:white}
+.red,.failure{color:#c53b44!important}
+#navBar{height:53px;flex-shrink:0;padding:0 27px 0 24px;gap:24px;border-bottom:1px solid #d8e0eb;z-index:1}
+#documents{height:100%;gap:clamp(12px,1.9vw,34px);overflow:auto;scrollbar-width:none;flex-shrink:0}
+#documents button{height:100%;position:relative;padding:0 6px;font-size:14px;font-weight:500;color:#4b5a70;gap:8px;flex-shrink:0}
+#documents .i{width:18px;height:18px}
+#documents button:hover,#documents .active{color:var(--blue)}
+#documents .active{font-weight:650}
+#documents .active:after{content:"";position:absolute;inset:auto 0 0;background:var(--blue);height:3px;border-radius:3px 3px 0 0}
+#fileStatus{gap:20px;min-width:0}
+.activeFile{min-width:0;font-size:13px;color:#4c5d75}
+.activeFile span{overflow:hidden;text-overflow:ellipsis;max-width:16vw}
+.status{color:#738196;font-size:12px;gap:6px;white-space:nowrap}
+.status .i{color:#23986a}
+.failure .i{color:inherit}
+#workspace{display:flex;min-height:0;flex:1}
+#panel{width:var(--w);flex-shrink:0;border-right:1px solid #d8e0eb;display:flex;flex-direction:column;background:#fff}
+#panelTop{padding:16px 19px 13px}
+.panelHeading{gap:9px;margin-bottom:14px}
+.panelHeading>.i,.groupName .i{color:var(--blue)}
+h1{font-size:17px;font-weight:650;letter-spacing:.3px}
+#panelTop .icon-only{margin-left:auto;margin-right:-5px}
+#panelTop .icon-only .i{width:18px;height:18px}
+#sections{gap:1px;border-radius:8px;background:#f1f4f9;padding:4px}
+#sections button{color:#526179;font-size:13px;border-radius:5px;height:29px;flex:1}
+#sections button.active{background:#fff;box-shadow:0 1px 4px #2137641a,0 0 0 1px #e6ebf2;font-weight:650;color:var(--blue)}
+#sections button:hover{color:var(--blue)}
+#editor,#stage,.modalBody{overflow:auto;scrollbar-width:thin;min-height:0;scrollbar-color:#cbd5e1 transparent;overscroll-behavior:contain}
+#editor{padding:1px 17px 36px;flex:1;overflow-anchor:none}
+.group{border-radius:11px;border:1px solid var(--line);margin-bottom:13px;overflow:clip;box-shadow:0 1px 3px #13386504}
+.groupTitle{padding:0 11px 0 15px;min-height:48px;gap:9px;background:#f8fafd;border-bottom:1px solid #e8edf4}
+.groupName{flex:1;font-size:14px;font-weight:650;justify-content:flex-start;align-self:stretch}
+.reuse,.link{font-size:12.5px;color:#2963cf;gap:5px}
+.reuse .i,.link .i{width:15px;height:15px}
+.groupTitle .icon-only,.upload .icon-only{height:26px;min-width:24px}
+.caret .i,.foldItem .i,summary .i{transition:transform .15s}
+.group:not(.folded) .caret .i,details[open] summary .i{transform:rotate(180deg)}
+.folded .groupTitle{border:0}
+.folded .groupBody{display:none}
+.groupBody{padding:14px 15px 17px;display:grid;grid-template-columns:100%;gap:14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 10px}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.full{grid-column:1/-1}
+.field label,.label,.tick,.fieldLabel{font-weight:500;color:#43546b;font-size:12.7px;line-height:1.5;overflow-wrap:anywhere}
+input:not([type=checkbox],[type=radio]),select,textarea{width:100%;background:#fff;border:1px solid #d8e0eb;box-shadow:0 1px 2px #081f3b04;border-radius:6px;padding:7px 10px;height:37px;color:#1e3049;line-height:1.5;outline:none;font-size:13px;font-weight:400;transition:border-color .15s,box-shadow .15s}
+textarea{display:block;min-height:56px;height:auto;resize:vertical}
+input:not([type=checkbox]):hover,select:hover,textarea:hover{border-color:#a9bbd4}
+input:not([type=checkbox]):focus,select:focus,textarea:focus{border-color:#4e8cf4;box-shadow:0 0 0 3px #337bfc17}
+input:disabled{opacity:.58}
+input::placeholder,textarea::placeholder{color:#93a1b5}
+input[type=checkbox],input[type=radio]{width:15px;height:15px;margin:0;accent-color:var(--blue);cursor:pointer}
+input[type=number]{appearance:textfield;-moz-appearance:textfield}
+input::-webkit-inner-spin-button{appearance:none}
+.inline,.tick{gap:8px}
+.inline button,.tick input{flex-shrink:0}
+.tick{cursor:pointer;line-height:1.5}
+.hint{font-size:12px;color:var(--muted);line-height:1.7}
+.upload{border:1px dashed #bfcde0;border-radius:7px;background:#fafcff;padding:7px 11px;gap:12px;min-height:59px}
+.upload label{flex:1;justify-content:center;gap:6px;cursor:pointer;color:var(--blue);font-size:13px;min-height:40px}
+.upload small{color:#8593a6;margin-left:6px;font-size:11px}
+.upload img{width:50px;height:42px;object-fit:contain}
+.upload i{flex:1}
+.upload.uploaded label{flex:none}
+.upload .icon-only:hover{color:#c03b4d}
+.upload:hover,.upload.drag{border-color:#6295ed;background:var(--hover)}
+.add{border:1px dashed #adcaef;color:var(--blue);width:100%;background:#f9fbff}
+.add:hover{background:var(--soft)}
+.subform{border-top:1px solid #e8edf4;min-width:0}
+.subform summary{cursor:pointer;color:var(--text);font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:space-between;padding-top:12px}
+.subform[open] summary{margin-bottom:11px}
+.subform>.link{margin-top:8px}
+.extra{margin-bottom:10px}
+.item{border:1px solid var(--line);border-radius:8px;overflow:clip}
+.itemTitle{background:#f1f6fe;gap:10px;padding:5px 7px 5px 10px}
+.itemTitle b{font-size:13px;color:#215298}
+.foldItem{flex:1;font-weight:600;font-size:13px;justify-content:flex-start}
+.foldItem.closed .i{transform:rotate(-90deg)}
+.itemBody{padding:11px;display:grid;gap:13px;grid-template-columns:100%}
+.itemBody label input{margin-top:5px}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.chips>span{display:flex;gap:5px;max-width:100%;align-items:center;background:var(--soft);color:#284b86;padding:4px 7px;border-radius:5px;font-size:12px}
+.chips button:first-child{white-space:normal;overflow-wrap:anywhere}
+#amount{color:var(--muted);font-size:13px}
+#amount strong{font-size:16px;color:var(--blue)}
+#preview{flex:1;min-width:0;display:flex;flex-direction:column;background:#edf2f8}
+#toolbar{flex-shrink:0;min-height:76px;padding:0 clamp(20px,2.1vw,38px);gap:14px}
+.previewTitle{gap:12px;min-width:0}
+.previewTitle b{font-weight:650;font-size:20px;line-height:1.25;color:#1a2c46;letter-spacing:-.3px}
+.previewTitle>button{display:none}
+.live{font-size:12px;color:#5d6e84;gap:6px;white-space:nowrap;font-weight:400}
+.live i{width:7px;height:7px;border-radius:50%;background:#18b77e;box-shadow:0 0 0 3px #20af7910}
+.tools{gap:11px}
+.zoom,.split{border-radius:7px;height:36px}
+.zoom{padding:0 3px;font-size:13px;color:#41546c;margin-right:5px;background:#fff;border:1px solid #d9e1eb}
+.zoom button{height:28px;min-width:28px;color:inherit;border-radius:5px}
+.zoom button:hover{color:var(--blue);background:var(--hover)}
+.zoom [data-do=zoom]{font-size:19px;font-weight:400}
+.zoom em{margin:0 5px}
+#scale{padding:0 5px;font-weight:500;font-variant-numeric:tabular-nums;min-width:47px}
+.split{box-shadow:0 1px 2px #162b4810;overflow:hidden}
+.split button{border-radius:0;height:100%;font-size:13px;box-shadow:none;padding:0 10px 0 13px}
+.split button+button{padding:0 6px;border-left:1px solid #ffffff47}
+.split button+button .i{width:14px;height:14px}
+.green button{background:#108153}
+.green button:hover{background:#096540}
+.warn{padding:9px 15px;background:#fff8e6;border:1px solid #ead8ad;color:#84521b;font-size:13px;gap:8px;margin:0 28px 14px;border-radius:6px}
+.warn button{margin-left:auto;flex-shrink:0}
+#stage{padding:2px clamp(26px,3.8vw,90px) 55px;flex:1;outline:none;overflow-anchor:none}
+#sheetSpace{position:relative;margin:0 auto}
+#paper{position:absolute;inset:0 auto auto 0;background:#fff;transform-origin:top left;border-radius:4px;padding:34px;box-shadow:0 2px 6px #19345610,0 9px 28px #1934560b,0 0 0 1px #cdd8e5}
+.sheet{font-family:Arial,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;border-collapse:collapse;table-layout:fixed;border:1px solid #cad4e0;color:#1d2b40;line-height:1.35}
+.sheet.serif{font-family:"Times New Roman",SimSun,serif}
+.sheet th{text-align:center;background:#f3f6fa;font:500 12.5px/1 Arial,sans-serif;color:#697b91;border:1px solid #d5dee9;height:27px}
+.sheet tr{vertical-align:middle}
+.sheet th.corner{position:relative}
+.corner::before{content:"";position:absolute;bottom:5px;right:5px;border:6px solid transparent;border-right-color:#c3ceda;border-bottom-color:#c3ceda}
+.sheet td{white-space:pre-wrap;overflow-wrap:anywhere;vertical-align:middle}
+.sheet td.b-grid{border:1px solid #cad4e0}
+.sheet td.b-top,.sheet td.b-both{border-top:2px solid var(--accent)}
+.sheet td.b-bottom,.sheet td.b-both{border-bottom:2px solid var(--accent)}
+.sheet img{width:100%;display:block;object-fit:contain}
+.sheet tbody tr{cursor:pointer}
+.sheet tbody tr:hover th{background:#dceaff;color:var(--blue)}
+.sheet tbody tr:hover td{box-shadow:inset 0 0 0 999px #408cff09}
+body.no-panel #panel,.immersive #panel,.immersive #top,.immersive #navBar,#mobile{display:none}
+.no-panel .previewTitle>button{display:inline-flex}
+.immersive .previewTitle>button{display:none}
+
+/* Side panels, menus and keyboard-accessible modal confirmations */
+dialog,[popover]{border:none;outline:none;color:var(--ink);padding:0;background:white;box-shadow:0 12px 55px #102e561e,0 1px 5px #102e5612}
+dialog::backdrop{background:#15274157}
+#drawer{inset:0 0 0 auto;margin:0;height:100dvh;max-height:100%;width:min(450px,100%);max-width:100%;overflow:hidden}
+#drawer.fields{width:min(595px,100%)}
+#drawer.left{inset:0 auto 0 0}
+#drawer[open]{display:flex;flex-direction:column;animation:open .18s ease-out}
+@keyframes open{from{opacity:.55;translate:0 6px}}
+.modalHead{min-height:70px;padding:0 21px 0 25px;border-bottom:1px solid var(--line);flex-shrink:0}
+h2{display:flex;align-items:center;font-size:18px;gap:10px;font-weight:650}
+h2 .i{color:var(--blue)}
+h3{font-size:14px;font-weight:650}
+.modalBody{display:flex;flex-direction:column;gap:19px;padding:22px 25px;flex:1}
+.modalBody>*{flex-shrink:0}
+.modalFoot{padding:16px 25px;border-top:1px solid var(--line);justify-content:flex-end;gap:12px}
+.modalFoot>i{flex:1}
+.modalFoot button{min-width:76px}
+#prompt{border-radius:14px;width:min(410px,94%);max-width:96vw;padding:25px;overflow:auto}
+#prompt[open]{animation:open .18s ease-out}
+#prompt form{display:grid;grid-template-columns:100%;gap:17px}
+#prompt .modalFoot{border:none;padding:6px 0 0}
+#prompt p,.help p{font-size:14px;line-height:1.75;color:#56667c;overflow-wrap:anywhere}
+#prompt .hint{font-size:12px}
+.help p{margin-top:5px;font-size:13px}
+#floatMenu{position:fixed;inset:auto;margin:0;min-width:158px;border-radius:10px;padding:5px;border:1px solid var(--line);z-index:20;max-height:80vh}
+#floatMenu button{width:100%;display:flex;justify-content:flex-start;padding:10px 13px;border-radius:6px;font-size:13px;gap:10px}
+#floatMenu button:hover,.issues button:hover{background:#f3f7fc}
+hr{margin:0;width:100%;border:0;border-bottom:1px solid var(--line)}
+#floatMenu hr{margin:5px 0}
+#toast{position:fixed;inset:auto auto 42px 50%;translate:-50% 0;margin:0;max-width:90%;width:max-content;background:#192d4a;color:white;font-size:13px;padding:12px 18px;border-radius:9px;pointer-events:none}
+#toast:popover-open{display:flex;align-items:center;gap:10px;animation:open .14s ease-out}
+#toast .i{color:#7ce6bc}
+#toast.error .i{color:#ffb287}
+.tabs{background:#edf2f8;padding:4px;border-radius:8px;gap:3px}
+.tabs button{flex:1;font-size:14px;height:35px;border-radius:6px;color:#516179}
+.tabs .chosen{color:var(--blue);background:#fff;font-weight:600;box-shadow:0 2px 6px #15386512}
+.actionBar{gap:10px}
+.actionBar button{flex-shrink:0}
+.entry,.choices{border:1px solid var(--line);border-radius:9px;padding:13px}
+.entry{gap:7px;margin-bottom:10px}
+.entry.selected{background:#f5f9ff;border-color:#94baff}
+.entryActions{gap:3px}
+.entryActions .icon-only{min-width:26px}
+.entryActions .link{margin-right:7px}
+.entryActions .icon-only .i{width:15px;height:15px}
+.record{display:block;text-align:left;overflow-wrap:anywhere;white-space:normal;flex:1}
+.record span{display:block;font-size:12px;color:var(--muted);margin-top:5px;line-height:1.5}
+.record small{color:var(--blue);margin-left:10px;font-weight:500;white-space:nowrap}
+.empty{text-align:center;background:#f6f9fc;padding:30px 12px;color:var(--muted);font-size:13px;border-radius:9px}
+.note{border-radius:7px;background:#eff5ff;color:#425f8b;font-size:13px;line-height:1.8;padding:12px 14px}
+.choices h3{margin-bottom:13px}
+.options,.swatches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px 10px}
+.swatches{grid-template-columns:repeat(2,1fr)}
+.swatch{padding:10px 13px;border-radius:8px;border:1px solid var(--line);font-size:13px;gap:10px;justify-content:flex-start}
+.swatch i{width:17px;height:17px;border-radius:50%}
+.swatch .i{margin-left:auto;visibility:hidden}
+.swatch.on{border-color:var(--blue);background:#f6f9ff;color:var(--blue)}
+.swatch.on .i{visibility:visible}
+.issues button{display:flex;width:100%;white-space:normal;text-align:left;justify-content:flex-start;gap:9px;padding:12px 6px;border-bottom:1px solid var(--line);font-size:13px}
+.issues button .i{color:#d28725}
+@media(min-width:1650px){
+ #stage{padding-left:6vw;padding-right:6vw}
+ .grid{gap:15px 12px}
+ #panelTop{padding:20px 22px 15px}
+ #editor{padding:0 21px 45px}
+ .field label,.label{font-size:13px}
+ .groupBody{padding:16px 18px 20px}
+}
+@media(max-width:1210px){
+ #top,#navBar{padding-inline:19px}
+ #documents{gap:12px}
+ #documents button{gap:5px;font-size:13px}
+ #actions{gap:5px}
+ .activeFile span{max-width:12vw}
+ #fileStatus{gap:12px}
+ #stage{padding-inline:24px}
+ #toolbar{min-height:70px;padding:0 21px}
+ .tools{gap:8px}
+ .zoom{margin:0}
+ .previewTitle b{font-size:18px}
+ .previewTitle{gap:9px}
+ .previewTitle:has(b:nth-last-child(2)){flex-wrap:wrap;row-gap:3px}
+ .split button{padding:0 9px}
+}
+@media(max-width:1070px){
+ :root{--w:320px}
+ #actions{gap:1px}
+ #actions em{margin:0 10px}
+ #fileStatus .activeFile{display:none}
+ #panelTop{padding:12px 12px}
+ #editor{padding-inline:10px}
+ .groupBody{padding:11px 12px 15px}
+ .panelHeading{margin-bottom:10px}
+ .live{display:none}
+ #toolbar{min-height:67px;padding-inline:14px;gap:5px}
+ .previewTitle b{font-size:16px}
+ .zoom{height:33px;padding:0 2px}
+ .zoom button{min-width:24px}
+ #scale{min-width:36px;font-size:12px;padding:0}
+ .zoom em{margin:0 2px}
+ .split{height:33px}
+ .split button{font-size:12px;gap:5px}
+ #stage{padding-inline:14px}
+}
+@media(max-width:940px){
+ #actions .nav-action,#actions em,#actions [data-do=help]{display:none}
+ #actions [data-do=mainMenu]{display:inline-flex;margin-left:12px}
+ #documents{flex-shrink:1;max-width:100%}
+ #fileStatus{display:none}
+ #toolbar{flex-wrap:wrap;padding:9px 14px;row-gap:8px}
+ .previewTitle b{font-size:16px}
+ .live{display:flex}
+ .tools{margin-left:auto}
+ #stage{padding:3px 14px 40px}
+ #panel,body[data-width] #panel{width:min(var(--w),320px)}
+}
+@media(max-width:760px){
+ #top{height:54px;padding-inline:13px}
+ .brand{gap:6px}
+ .brand>svg{width:30px;height:30px}
+ .brand strong{font-size:20px}
+ .subtitle{display:none}
+ #actions .primary{font-size:13px;padding:0 10px;height:32px}
+ #actions [data-do=mainMenu]{margin-left:6px}
+ #navBar{padding:0 10px;height:45px}
+ #documents{gap:10px}
+ #documents .i{width:15px;height:15px}
+ #documents button{font-size:13px}
+ #workspace{position:relative}
+ #panel,body[data-width] #panel{display:flex;position:absolute;inset:0;width:100%;border-right:none}
+ #preview{display:none}
+ body.only-preview #panel,body.immersive #panel{display:none}
+ .only-preview #preview,.immersive #preview{display:flex}
+ #panelTop{padding:10px 14px}
+ .panelHeading{margin:0 0 10px}
+ .panelHeading h1{font-size:16px}
+ .panelHeading button,.previewTitle>button,.no-panel .previewTitle>button{display:none}
+ #editor{padding-inline:13px}
+ #mobile{display:flex;height:calc(49px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);flex-shrink:0;border-top:1px solid var(--line)}
+ #mobile button{flex:1;height:100%;color:#52657f;font-size:13px}
+ body:not(.only-preview) #mobile button:first-child,.only-preview #mobile button:last-child{color:var(--blue);font-weight:650;background:#f5f9ff}
+ .immersive #mobile{display:none}
+ #toolbar{padding-inline:10px}
+ .previewTitle{width:100%;justify-content:space-between}
+ .tools{width:100%;justify-content:space-between;gap:5px}
+ .zoom{margin-right:auto}
+ .zoom button{min-width:22px}
+ .split button{padding:0 7px;font-size:11.5px}
+ .split button+button{padding-inline:4px}
+ .split button .i{width:14px}
+ .warn{margin:1px 10px 8px;padding:6px 9px;font-size:12px}
+ .modalBody,.modalHead,.modalFoot{padding-inline:17px}
+ .options{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #toast{bottom:65px}
+ #drawer .modalFoot{padding-bottom:calc(15px + env(safe-area-inset-bottom))}
+}
+@media(max-width:410px){
+ .split button:first-child .i{display:none}
+ .zoom em{display:none}
+ .zoom button{min-width:21px}
+ .split button{padding:0 5px}
+ #scale{min-width:34px}
+ .brand strong{font-size:18px}
+ .groupBody{padding-inline:10px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{transition:none!important;animation:none!important}
+}
+
+</style>
+<!--
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+---
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-->
+</head>
+<body>
+<header id="top">
+  <div class="brand">
+    <svg viewBox="0 0 42 42" width="38" height="38" fill="none" aria-hidden="true">
+      <path d="M2 9.5 31 2l9 5-9 5.2-15.5 3.9-2.9 19L5 30z" fill="#204ed6"/>
+      <path d="M6 17 40 7l-6.1 24.7-19.5 7.4L6 34.8z" fill="#347aff"/>
+      <path d="m6 17 8 4.2.4 17.9L6 34.8z" fill="#1747ca"/>
+      <path d="m2 9.5 9.8 4.8L40 7l-11-5z" fill="#6ba6ff"/>
+      <path d="m14 21.3 20.5-6.7-.85 3.85-20 6.7zM14 28.5 29 23.3l-.9 3.9L14 32z" fill="white"/>
+    </svg>
+    <strong>Trade<span>Docs</span></strong>
+    <span class="subtitle">外贸单证工作台</span>
+  </div>
+  <div id="actions"></div>
+</header>
+<div id="navBar">
+  <nav id="documents" aria-label="单据类型"></nav>
+  <div id="fileStatus"></div>
+</div>
+<main id="workspace">
+  <aside id="panel" aria-label="共享数据录入">
+    <div id="panelTop"></div>
+    <div id="editor"></div>
+  </aside>
+  <section id="preview" aria-label="单据预览">
+    <div id="toolbar"></div>
+    <div id="notice"></div>
+    <div id="stage" tabindex="0"><div id="sheetSpace"><div id="paper"></div></div></div>
+  </section>
+</main>
+<div id="mobile"></div>
+<dialog id="drawer" aria-labelledby="modalTitle"></dialog>
+<dialog id="prompt" aria-labelledby="promptTitle"></dialog>
+<div id="floatMenu" popover="auto"></div>
+<div id="toast" role="status"></div>
+<input type="file" id="importData" accept="application/json,.json" hidden>
+<script>
+// Lucide icons, license in ../LUCIDE-LICENSE.txt
+window.tradeIcons={"Layers":"<path d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\"/><path d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\"/><path d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17\"/>","Layers3":"<path d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\"/><path d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\"/><path d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17\"/>","PenLine":"<path d=\"M13 21h8\"/><path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"/>","FilePenLine":"<path d=\"M14.364 13.634a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506l4.013-4.009a1 1 0 0 0-3.004-3.004z\"/><path d=\"M14.487 7.858A1 1 0 0 1 14 7V2\"/><path d=\"M20 19.645V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l2.516 2.516\"/><path d=\"M8 18h1\"/>","FileText":"<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"M10 9H8\"/><path d=\"M16 13H8\"/><path d=\"M16 17H8\"/>","FileStack":"<path d=\"M11 21a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1\"/><path d=\"M16 16a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1\"/><path d=\"M21 6a2 2 0 0 0-.586-1.414l-2-2A2 2 0 0 0 17 2h-3a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1z\"/>","FileX":"<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"m14.5 12.5-5 5\"/><path d=\"m9.5 12.5 5 5\"/>","FileDown":"<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"M12 18v-6\"/><path d=\"m9 15 3 3 3-3\"/>","FileSpreadsheet":"<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"M8 13h2\"/><path d=\"M14 13h2\"/><path d=\"M8 17h2\"/><path d=\"M14 17h2\"/>","Files":"<path d=\"M15 2h-4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8\"/><path d=\"M16.706 2.706A2.4 2.4 0 0 0 15 2v5a1 1 0 0 0 1 1h5a2.4 2.4 0 0 0-.706-1.706z\"/><path d=\"M5 7a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 1.732-1\"/>","Receipt":"<path d=\"M12 17V7\"/><path d=\"M16 8h-6a2 2 0 0 0 0 4h4a2 2 0 0 1 0 4H8\"/><path d=\"M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z\"/>","ReceiptText":"<path d=\"M13 16H8\"/><path d=\"M14 8H8\"/><path d=\"M16 12H8\"/><path d=\"M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z\"/>","BadgeDollarSign":"<path d=\"M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z\"/><path d=\"M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8\"/><path d=\"M12 18V6\"/>","Package":"<path d=\"M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z\"/><path d=\"M12 22V12\"/><polyline points=\"3.29 7 12 12 20.71 7\"/><path d=\"m7.5 4.27 9 5.15\"/>","PackageOpen":"<path d=\"M12 22v-9\"/><path d=\"M15.17 2.21a1.67 1.67 0 0 1 1.63 0L21 4.57a1.93 1.93 0 0 1 0 3.36L8.82 14.79a1.655 1.655 0 0 1-1.64 0L3 12.43a1.93 1.93 0 0 1 0-3.36z\"/><path d=\"M20 13v3.87a2.06 2.06 0 0 1-1.11 1.83l-6 3.08a1.93 1.93 0 0 1-1.78 0l-6-3.08A2.06 2.06 0 0 1 4 16.87V13\"/><path d=\"M21 12.43a1.93 1.93 0 0 0 0-3.36L8.83 2.2a1.64 1.64 0 0 0-1.63 0L3 4.57a1.93 1.93 0 0 0 0 3.36l12.18 6.86a1.636 1.636 0 0 0 1.63 0z\"/>","Truck":"<path d=\"M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2\"/><path d=\"M15 18H9\"/><path d=\"M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14\"/><circle cx=\"17\" cy=\"18\" r=\"2\"/><circle cx=\"7\" cy=\"18\" r=\"2\"/>","Ship":"<path d=\"M12 10.189V14\"/><path d=\"M12 2v3\"/><path d=\"M19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6\"/><path d=\"M19.38 20A11.6 11.6 0 0 0 21 14l-8.188-3.639a2 2 0 0 0-1.624 0L3 14a11.6 11.6 0 0 0 2.81 7.76\"/><path d=\"M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1s1.2 1 2.5 1c2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1\"/>","Building2":"<path d=\"M10 12h4\"/><path d=\"M10 8h4\"/><path d=\"M14 21v-3a2 2 0 0 0-4 0v3\"/><path d=\"M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2\"/><path d=\"M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16\"/>","Users":"<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><path d=\"M16 3.128a4 4 0 0 1 0 7.744\"/><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/>","Landmark":"<path d=\"M10 18v-7\"/><path d=\"M11.12 2.198a2 2 0 0 1 1.76.006l7.866 3.847c.476.233.31.949-.22.949H3.474c-.53 0-.695-.716-.22-.949z\"/><path d=\"M14 18v-7\"/><path d=\"M18 18v-7\"/><path d=\"M3 22h18\"/><path d=\"M6 18v-7\"/>","ClipboardList":"<rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\"/><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\"/><path d=\"M12 11h4\"/><path d=\"M12 16h4\"/><path d=\"M8 11h.01\"/><path d=\"M8 16h.01\"/>","ClipboardCheck":"<rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\"/><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\"/><path d=\"m9 14 2 2 4-4\"/>","ShieldCheck":"<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/><path d=\"m9 12 2 2 4-4\"/>","Settings2":"<path d=\"M14 17H5\"/><path d=\"M19 7h-9\"/><circle cx=\"17\" cy=\"17\" r=\"3\"/><circle cx=\"7\" cy=\"7\" r=\"3\"/>","SlidersHorizontal":"<path d=\"M10 5H3\"/><path d=\"M12 19H3\"/><path d=\"M14 3v4\"/><path d=\"M16 17v4\"/><path d=\"M21 12h-9\"/><path d=\"M21 19h-5\"/><path d=\"M21 5h-7\"/><path d=\"M8 10v4\"/><path d=\"M8 12H3\"/>","PanelsTopLeft":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M3 9h18\"/><path d=\"M9 21V9\"/>","Palette":"<path d=\"M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z\"/><circle cx=\"13.5\" cy=\"6.5\" r=\".5\" fill=\"currentColor\"/><circle cx=\"17.5\" cy=\"10.5\" r=\".5\" fill=\"currentColor\"/><circle cx=\"6.5\" cy=\"12.5\" r=\".5\" fill=\"currentColor\"/><circle cx=\"8.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\"/>","FolderOpen":"<path d=\"m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2\"/>","Folder":"<path d=\"M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z\"/>","FolderPlus":"<path d=\"M12 10v6\"/><path d=\"M9 13h6\"/><path d=\"M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z\"/>","FilePlus2":"<path d=\"M11.35 22H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v5.35\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"M14 19h6\"/><path d=\"M17 16v6\"/>","BookOpen":"<path d=\"M12 7v14\"/><path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\"/>","CircleHelp":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\"/><path d=\"M12 17h.01\"/>","Check":"<path d=\"M20 6 9 17l-5-5\"/>","CheckCheck":"<path d=\"M18 6 7 17l-5-5\"/><path d=\"m22 10-7.5 7.5L13 16\"/>","CircleCheck":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m9 12 2 2 4-4\"/>","CircleAlert":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><line x1=\"12\" x2=\"12\" y1=\"8\" y2=\"12\"/><line x1=\"12\" x2=\"12.01\" y1=\"16\" y2=\"16\"/>","CircleX":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m15 9-6 6\"/><path d=\"m9 9 6 6\"/>","X":"<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>","Info":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 16v-4\"/><path d=\"M12 8h.01\"/>","ChevronDown":"<path d=\"m6 9 6 6 6-6\"/>","ChevronRight":"<path d=\"m9 18 6-6-6-6\"/>","ChevronUp":"<path d=\"m18 15-6-6-6 6\"/>","ChevronsLeft":"<path d=\"m11 17-5-5 5-5\"/><path d=\"m18 17-5-5 5-5\"/>","ChevronsRight":"<path d=\"m6 17 5-5-5-5\"/><path d=\"m13 17 5-5-5-5\"/>","PanelLeftClose":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M9 3v18\"/><path d=\"m16 15-3-3 3-3\"/>","PanelLeftOpen":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M9 3v18\"/><path d=\"m14 9 3 3-3 3\"/>","PanelRight":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M15 3v18\"/>","Plus":"<path d=\"M5 12h14\"/><path d=\"M12 5v14\"/>","Minus":"<path d=\"M5 12h14\"/>","Upload":"<path d=\"M12 3v12\"/><path d=\"m17 8-5-5-5 5\"/><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/>","CloudUpload":"<path d=\"M12 13v8\"/><path d=\"M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242\"/><path d=\"m8 17 4-4 4 4\"/>","Download":"<path d=\"M12 15V3\"/><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><path d=\"m7 10 5 5 5-5\"/>","Save":"<path d=\"M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z\"/><path d=\"M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7\"/><path d=\"M7 3v4a1 1 0 0 0 1 1h7\"/>","HardDrive":"<path d=\"M10 16h.01\"/><path d=\"M2.212 11.577a2 2 0 0 0-.212.896V18a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5.527a2 2 0 0 0-.212-.896L18.55 5.11A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z\"/><path d=\"M21.946 12.013H2.054\"/><path d=\"M6 16h.01\"/>","CloudCheck":"<path d=\"m17 15-5.5 5.5L9 18\"/><path d=\"M5.516 16.07A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 3.501 7.327\"/>","RefreshCw":"<path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\"/><path d=\"M21 3v5h-5\"/><path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\"/><path d=\"M8 16H3v5\"/>","RotateCcw":"<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/>","Trash2":"<path d=\"M10 11v6\"/><path d=\"M14 11v6\"/><path d=\"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6\"/><path d=\"M3 6h18\"/><path d=\"M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2\"/>","Ellipsis":"<circle cx=\"12\" cy=\"12\" r=\"1\"/><circle cx=\"19\" cy=\"12\" r=\"1\"/><circle cx=\"5\" cy=\"12\" r=\"1\"/>","Copy":"<rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\"/><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/>","Pencil":"<path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"/><path d=\"m15 5 4 4\"/>","Star":"<path d=\"M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z\"/>","BookMarked":"<path d=\"M10 2v8l3-3 3 3V2\"/><path d=\"M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20\"/>","Bookmark":"<path d=\"M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z\"/>","BookmarkPlus":"<path d=\"M12 7v6\"/><path d=\"M15 10H9\"/><path d=\"M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z\"/>","LibraryBig":"<rect width=\"8\" height=\"18\" x=\"3\" y=\"3\" rx=\"1\"/><path d=\"M7 3v18\"/><path d=\"M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z\"/>","BriefcaseBusiness":"<path d=\"M12 12h.01\"/><path d=\"M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2\"/><path d=\"M22 13a18.15 18.15 0 0 1-20 0\"/><rect width=\"20\" height=\"14\" x=\"2\" y=\"6\" rx=\"2\"/>","MapPin":"<path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/>","DollarSign":"<line x1=\"12\" x2=\"12\" y1=\"2\" y2=\"22\"/><path d=\"M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6\"/>","CalendarDays":"<path d=\"M8 2v4\"/><path d=\"M16 2v4\"/><rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\"/><path d=\"M3 10h18\"/><path d=\"M8 14h.01\"/><path d=\"M12 14h.01\"/><path d=\"M16 14h.01\"/><path d=\"M8 18h.01\"/><path d=\"M12 18h.01\"/><path d=\"M16 18h.01\"/>","Image":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" ry=\"2\"/><circle cx=\"9\" cy=\"9\" r=\"2\"/><path d=\"m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21\"/>","ImagePlus":"<path d=\"M16 5h6\"/><path d=\"M19 2v6\"/><path d=\"M21 11.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7.5\"/><path d=\"m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21\"/><circle cx=\"9\" cy=\"9\" r=\"2\"/>","Eye":"<path d=\"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>","EyeOff":"<path d=\"M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49\"/><path d=\"M14.084 14.158a3 3 0 0 1-4.242-4.242\"/><path d=\"M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143\"/><path d=\"m2 2 20 20\"/>","Expand":"<path d=\"m15 15 6 6\"/><path d=\"m15 9 6-6\"/><path d=\"M21 16v5h-5\"/><path d=\"M21 8V3h-5\"/><path d=\"M3 16v5h5\"/><path d=\"m3 21 6-6\"/><path d=\"M3 8V3h5\"/><path d=\"M9 9 3 3\"/>","Maximize":"<path d=\"M8 3H5a2 2 0 0 0-2 2v3\"/><path d=\"M21 8V5a2 2 0 0 0-2-2h-3\"/><path d=\"M3 16v3a2 2 0 0 0 2 2h3\"/><path d=\"M16 21h3a2 2 0 0 0 2-2v-3\"/>","Maximize2":"<path d=\"M15 3h6v6\"/><path d=\"m21 3-7 7\"/><path d=\"m3 21 7-7\"/><path d=\"M9 21H3v-6\"/>","Minimize":"<path d=\"M8 3v3a2 2 0 0 1-2 2H3\"/><path d=\"M21 8h-3a2 2 0 0 1-2-2V3\"/><path d=\"M3 16h3a2 2 0 0 1 2 2v3\"/><path d=\"M16 21v-3a2 2 0 0 1 2-2h3\"/>","Minimize2":"<path d=\"m14 10 7-7\"/><path d=\"M20 10h-6V4\"/><path d=\"m3 21 7-7\"/><path d=\"M4 14h6v6\"/>","Fullscreen":"<path d=\"M3 7V5a2 2 0 0 1 2-2h2\"/><path d=\"M17 3h2a2 2 0 0 1 2 2v2\"/><path d=\"M21 17v2a2 2 0 0 1-2 2h-2\"/><path d=\"M7 21H5a2 2 0 0 1-2-2v-2\"/><rect width=\"10\" height=\"8\" x=\"7\" y=\"8\" rx=\"1\"/>","Scan":"<path d=\"M3 7V5a2 2 0 0 1 2-2h2\"/><path d=\"M17 3h2a2 2 0 0 1 2 2v2\"/><path d=\"M21 17v2a2 2 0 0 1-2 2h-2\"/><path d=\"M7 21H5a2 2 0 0 1-2-2v-2\"/>","Search":"<path d=\"m21 21-4.34-4.34\"/><circle cx=\"11\" cy=\"11\" r=\"8\"/>","ArrowDown":"<path d=\"M12 5v14\"/><path d=\"m19 12-7 7-7-7\"/>","ArrowUp":"<path d=\"m5 12 7-7 7 7\"/><path d=\"M12 19V5\"/>","ArrowLeft":"<path d=\"m12 19-7-7 7-7\"/><path d=\"M19 12H5\"/>","ArrowRight":"<path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/>","GripVertical":"<circle cx=\"9\" cy=\"12\" r=\"1\"/><circle cx=\"9\" cy=\"5\" r=\"1\"/><circle cx=\"9\" cy=\"19\" r=\"1\"/><circle cx=\"15\" cy=\"12\" r=\"1\"/><circle cx=\"15\" cy=\"5\" r=\"1\"/><circle cx=\"15\" cy=\"19\" r=\"1\"/>","ZoomIn":"<circle cx=\"11\" cy=\"11\" r=\"8\"/><line x1=\"21\" x2=\"16.65\" y1=\"21\" y2=\"16.65\"/><line x1=\"11\" x2=\"11\" y1=\"8\" y2=\"14\"/><line x1=\"8\" x2=\"14\" y1=\"11\" y2=\"11\"/>","ZoomOut":"<circle cx=\"11\" cy=\"11\" r=\"8\"/><line x1=\"21\" x2=\"16.65\" y1=\"21\" y2=\"16.65\"/><line x1=\"8\" x2=\"14\" y1=\"11\" y2=\"11\"/>","Table2":"<path d=\"M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2V9M9 21H5a2 2 0 0 1-2-2V9m0 0h18\"/>","LayoutGrid":"<rect width=\"7\" height=\"7\" x=\"3\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"14\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"14\" y=\"14\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"3\" y=\"14\" rx=\"1\"/>","ListRestart":"<path d=\"M21 5H3\"/><path d=\"M7 12H3\"/><path d=\"M7 19H3\"/><path d=\"M12 18a5 5 0 0 0 9-3 4.5 4.5 0 0 0-4.5-4.5c-1.33 0-2.54.54-3.41 1.41L11 14\"/><path d=\"M11 10v4h4\"/>","Undo2":"<path d=\"M9 14 4 9l5-5\"/><path d=\"M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11\"/>","Redo2":"<path d=\"m15 14 5-5-5-5\"/><path d=\"M20 9H9.5A5.5 5.5 0 0 0 4 14.5A5.5 5.5 0 0 0 9.5 20H13\"/>","MousePointerClick":"<path d=\"M14 4.1 12 6\"/><path d=\"m5.1 8-2.9-.8\"/><path d=\"m6 12-1.9 2\"/><path d=\"M7.2 2.2 8 5.1\"/><path d=\"M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z\"/>","CirclePlus":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M8 12h8\"/><path d=\"M12 8v8\"/>","Calculator":"<rect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\"/><line x1=\"8\" x2=\"16\" y1=\"6\" y2=\"6\"/><line x1=\"16\" x2=\"16\" y1=\"14\" y2=\"18\"/><path d=\"M16 10h.01\"/><path d=\"M12 10h.01\"/><path d=\"M8 10h.01\"/><path d=\"M12 14h.01\"/><path d=\"M8 14h.01\"/><path d=\"M12 18h.01\"/><path d=\"M8 18h.01\"/>","ArrowLeftRight":"<path d=\"M8 3 4 7l4 4\"/><path d=\"M4 7h16\"/><path d=\"m16 21 4-4-4-4\"/><path d=\"M20 17H4\"/>","Menu":"<path d=\"M4 5h16\"/><path d=\"M4 12h16\"/><path d=\"M4 19h16\"/>","Settings":"<path d=\"M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>","FileCheck2":"<path d=\"M10.5 22H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v6\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"m14 20 2 2 4-4\"/>","FileBadge":"<path d=\"M13 22h5a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v3.3\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"m7.69 16.479 1.29 4.88a.5.5 0 0 1-.698.591l-1.843-.849a1 1 0 0 0-.879.001l-1.846.85a.5.5 0 0 1-.692-.593l1.29-4.88\"/><circle cx=\"6\" cy=\"14\" r=\"3\"/>","LoaderCircle":"<path d=\"M21 12a9 9 0 1 1-6.219-8.56\"/>","FolderClock":"<path d=\"M16 14v2.2l1.6 1\"/><path d=\"M7 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2\"/><circle cx=\"16\" cy=\"16\" r=\"6\"/>","History":"<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/><path d=\"M12 7v5l4 2\"/>","SquarePen":"<path d=\"M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7\"/><path d=\"M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z\"/>","Grid2X2":"<path d=\"M12 3v18\"/><path d=\"M3 12h18\"/><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/>","FileOutput":"<path d=\"M4.226 20.925A2 2 0 0 0 6 22h12a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v3.127\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"m5 11-3 3\"/><path d=\"m5 17-3-3h10\"/>","Import":"<path d=\"M12 3v12\"/><path d=\"m8 11 4 4 4-4\"/><path d=\"M8 5H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-4\"/>","FileUp":"<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"M12 12v6\"/><path d=\"m15 15-3-3-3 3\"/>","XCircle":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m15 9-6 6\"/><path d=\"m9 9 6 6\"/>","DatabaseBackup":"<ellipse cx=\"12\" cy=\"5\" rx=\"9\" ry=\"3\"/><path d=\"M3 12a9 3 0 0 0 5 2.69\"/><path d=\"M21 9.3V5\"/><path d=\"M3 5v14a9 3 0 0 0 6.47 2.88\"/><path d=\"M12 12v4h4\"/><path d=\"M13 20a5 5 0 0 0 9-3 4.5 4.5 0 0 0-4.5-4.5c-1.33 0-2.54.54-3.41 1.41L12 16\"/>","Archive":"<rect width=\"20\" height=\"5\" x=\"2\" y=\"3\" rx=\"1\"/><path d=\"M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8\"/><path d=\"M10 12h4\"/>","PackagePlus":"<path d=\"M12 22V12\"/><path d=\"M16 17h6\"/><path d=\"M19 14v6\"/><path d=\"M21 10.535V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.729l7 4a2 2 0 0 0 2 .001l1.675-.955\"/><path d=\"M3.29 7 12 12l8.71-5\"/><path d=\"m7.5 4.27 8.997 5.148\"/>","Monitor":"<rect width=\"20\" height=\"14\" x=\"2\" y=\"3\" rx=\"2\"/><line x1=\"8\" x2=\"16\" y1=\"21\" y2=\"21\"/><line x1=\"12\" x2=\"12\" y1=\"17\" y2=\"21\"/>","Columns3":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M9 3v18\"/><path d=\"M15 3v18\"/>"};
+
+</script>
+<script>
+'use strict';
+const docs=[
+ ['qt','报价单','Quotation','FileText'],['pi','形式发票 (PI)','Proforma Invoice','Files'],
+ ['sc','销售合同','Sales Contract','FilePenLine'],['ci','商业发票','Commercial Invoice','ReceiptText'],
+ ['pl','装箱单','Packing List','Package'],['cd','报关资料草稿','Customs Declaration Draft','ClipboardCheck']
+];
+const groups={
+ seller:['卖方','卖方资料','Building2'],file:['文件','文件信息','Files'],buyer:['买方','买方资料','Users'],
+ goods:['商品','商品明细','Package'],trade:['贸易','贸易与运输','Ship'],bank:['银行','银行信息','Landmark'],customs:['报关','报关资料','ClipboardList']
+};
+const themes={
+ navy:['海军蓝','#1c416d','#ebf2fa'], green:['森林绿','#145343','#e9f4f0'],
+ red:['酒红色','#7c2941','#faedf0'],black:['炭灰色','#333b46','#eff1f4']
+};
+const defaults={theme:'navy',style:'modern',first:'qt',width:'normal',grid:true,remember:true,font:100};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,10);
+const copy=obj=>structuredClone(obj);
+const day=(offset=0,start=new Date())=>{
+ const dt=new Date(start); dt.setDate(dt.getDate()+offset);
+ return [dt.getFullYear(),String(dt.getMonth()+1).padStart(2,'0'),String(dt.getDate()).padStart(2,'0')].join('-');
+};
+const nums=base=>Object.fromEntries(['qt','pi','sc','ci'].map(k=>[k,base?k.toUpperCase()+'-'+base:'']));
+const fields={
+ seller:[
+  ['name','公司名称（英文）','full'],['cn','公司名称（中文）','full'],['logo','公司 Logo','image'],
+  ['address','公司地址','area'],['contact','联系人'],['tel','联系电话'],['email','电子邮箱','full'],['credit','统一社会信用代码','full']
+ ],
+ file:[['qt','报价单编号'],['pi','PI 编号'],['sc','合同编号'],['ci','商业发票编号'],['date','签发日期','date'],['valid','报价有效期至','date'],['currency','币种','list',['USD','EUR','CNY','GBP','JPY','CAD','AUD','HKD','SGD','AED','CHF','INR','KRW','RUB','MYR','THB','BRL','MXN','SAR','NZD','ZAR']],['po','客户订单号（PO）']],
+ buyer:[['name','公司名称','full'],['address','公司地址','area'],['contact','联系人'],['tel','联系电话'],['email','电子邮箱','full'],['country','国家 / 地区','full'],['consignee','收货人及地址（留空同买方）','area']],
+ goods:[
+  ['name','商品名称','full'],['qty','数量','number'],['unit','单位','list',['PCS','SETS','KG','M','PAIRS','BOXES','CTNS','ROLLS','TONS','L']],['price','单价','number'],['model','型号'],['spec','规格','full'],['remark','商品备注','full'],['image','商品图片','image'],
+  ['pack','包装方式','full'],['marks','唛头'],['kind','包装种类','list',['Carton','Case','Pallet','Wooden Case','Bag','Drum','Roll','Bundle','Crate','Box']],['packages','件数 / 箱数','int'],['dim','单箱尺寸 (cm)'],['gross','总毛重 (kg)','number'],['net','总净重 (kg)','number'],['volume','总体积 (CBM)','number'],
+  ['hs','HS 编码'],['origin','原产国'],['source','境内货源地','full'],['factory','生产商','full'],['elements','规格与申报要素','area']
+ ],
+ trade:[
+  ['term','贸易术语','list',['FOB','CIF','CFR','EXW','FCA','CPT','CIP','DAP','DDP','DPU','FAS']],['place','指定地点'],['from','起运港'],['to','目的港'],
+  ['method','运输方式','list',['BY SEA','BY AIR','BY RAIL','BY ROAD','BY EXPRESS','MULTIMODAL']],['moq','最小起订量 (MOQ)'],
+  ['delivery','交货期','full'],['payment','付款条款','area'],['insurance','保险条款','full'],['terms','合同补充条款','area'],
+  ['freight','运费','number'],['premium','保费','number'],['extra','杂费','number'],['discount','折扣金额','number']
+ ],
+ bank:[['beneficiary','收款人','full'],['name','开户行','full'],['address','银行地址','area'],['account','银行账号','full'],['swift','SWIFT / BIC','full'],['more','中转行 / 其他说明','area']],
+ customs:[
+  ['no','海关编号'],['record','备案号'],['date','出口日期','date'],['port','出境关别'],['producer','生产销售单位（留空同卖方）','full'],['transport','运输方式','list',['水路运输','航空运输','铁路运输','公路运输','邮件运输','其他运输']],['vessel','运输工具及航次'],['bill','提运单号'],['destination','指运港'],['mode','监管方式'],['tax','征免性质'],['country','运抵国（地区）'],['partner','贸易国（地区）'],['exemption','征免'],['attachments','随附单证','full'],['notes','标记唛码及备注','area']
+ ]
+};
+const blank=key=>Object.fromEntries(fields[key].map(([k])=>[k,'']));
+function product(){
+ return {...blank('goods'),unit:'PCS',kind:'Carton',custom:{}};
+}
+function newData(base,seller){
+ return {seller:copy(seller||blank('seller')),file:{...blank('file'),base,...nums(base),date:day(),valid:day(30),currency:'USD',forever:false,extras:[]},buyer:blank('buyer'),goods:{items:[product()],columns:[]},trade:{...blank('trade'),include:false},bank:blank('bank'),customs:blank('customs')};
+}
+// The sample company uses its own simple, editable logo.
+function sampleLogo(){
+ const canvas=document.createElement('canvas');canvas.width=240;canvas.height=212;
+ const g=canvas.getContext('2d'); g.scale(2,2);
+ for(const [color,d] of [
+  ['#173d73','M9 85 51 9 93 85 68 85 51 53 33 85Z'],
+  ['#3488e8','M60 28 72 6 115 85 90 85Z'],
+  ['#56b2ea','M4 98 Q34 72 72 86 T117 85 Q96 105 53 95 Q26 88 4 98']
+ ]){g.fillStyle=color;g.fill(new Path2D(d))}
+ return canvas.toDataURL();
+}
+function sample(){
+ const d=newData(day().slice(0,4)+'-001');
+ Object.assign(d.seller,{name:'Hangzhou Haishang Minghui Trading Co., Ltd.',cn:'杭州海上明辉贸易有限公司',logo:sampleLogo(),address:'No. 88, Jiangnan Avenue, Binjiang District, Hangzhou, China',contact:'Sales Department',tel:'+86 571 8888 8888',email:'sales@example.com',credit:'91330100EXAMPLE001'});
+ Object.assign(d.buyer,{name:'Global Trading GmbH',address:'12 Market Street, Hamburg, Germany',contact:'Purchasing Department',tel:'+49 40 1234 5678',email:'purchasing@example.com',country:'Germany'});
+ const item={...product(),name:'Industrial LED Flood Light',model:'FL-200W',spec:'200W / 5000K / IP66',qty:'100',price:'48.50',remark:'Neutral packing',hs:'9405429000',source:'33029 宁波其他 / Other Ningbo Areas',elements:'No brand, outdoor lighting, 200W',origin:'China',factory:'Ningbo Example Lighting Factory',pack:'Export Carton',marks:'N/M',packages:'10',dim:'60 × 40 × 35',gross:'520',net:'480',volume:'0.84'};
+ d.goods.items=[item,{...copy(item),name:'LED High Bay Light',model:'HB-150W',spec:'150W / 4000K / IP65',qty:'50',price:'62.00',packages:'5',dim:'50 × 40 × 40',gross:'185',net:'160',volume:'0.4',elements:'No brand, factory lighting, 150W'}];
+ Object.assign(d.trade,{term:'FOB',place:'Ningbo',from:'Ningbo, China',to:'Hamburg, Germany',method:'BY SEA',delivery:'30 days after receipt of deposit',moq:'100 PCS',payment:'30% deposit by T/T, 70% balance before shipment',insurance:'To be effected by the buyer'});
+ Object.assign(d.bank,{beneficiary:d.seller.name,name:'Example Bank Hangzhou Branch',address:'No. 99 Finance Road, Hangzhou, China',account:'0000 0000 0000 0000',swift:'EXAMPLE0XXX'});
+ Object.assign(d.customs,{transport:'水路运输',mode:'一般贸易',tax:'一般征税',exemption:'照章征税',attachments:'发票、装箱单 / Invoice, Packing List'});
+ return d;
+}
+function initialState(){
+ const data=sample(),id=uid();
+ return {version:1,active:id,last:'qt',settings:{...defaults},hidden:[],files:[{id,name:'示例 · 照明产品出口订单',data,updated:Date.now()}],memories:[{id:uid(),key:'seller',name:data.seller.name,data:copy(data.seller)}]};
+}
+const visible=(hidden,g,k)=>!hidden.includes(g+'.'+k);
+function viewData(data,hidden){
+ if(!hidden.length)return data;
+ const d=copy(data);
+ for(const path of hidden){
+  const [g,k]=path.split('.');
+  if(g==='goods') d.goods.items.forEach(row=>row[k]='');
+  else d[g][k]='';
+ }
+ return d;
+}
+const num=n=>Number.isFinite(+n)?+n:0;
+// Multiply decimal strings first so unit prices such as 1.005 round like Excel ROUND.
+function cents(q,p){
+ const parts=[q,p].map(v=>String(v||0).split('.'));
+ if(parts.some(([a,b=''])=>!/^\d*$/.test(a+b)))return Math.round(num(q)*num(p)*100);
+ const [x,y]=parts.map(([a,b=''])=>BigInt((a+b)||0));
+ const scale=10n**BigInt(parts.reduce((v,[,b=''])=>v+b.length,0));
+ return Number((x*y*100n+scale/2n)/scale);
+}
+function totals(d){
+ const items=d.goods.items, trade=d.trade;
+ const parts=items.map(p=>cents(p.qty,p.price));
+ const fees=[['freight','Freight'],['premium','Insurance'],['extra','Other charges'],['discount','Discount']].filter(([k])=>num(trade[k])&&(k==='discount'||trade.include)).map(([k,name])=>[name,cents(1,trade[k])*(k==='discount'?-1:1)]);
+ const amount=(parts.reduce((s,n)=>s+n,0)+fees.reduce((s,[,n])=>s+n,0))/100;
+ const sum=k=>+items.reduce((s,p)=>s+num(p[k]),0).toFixed(6);
+ return {amount,fees,parts,qty:sum('qty'),packages:sum('packages'),net:sum('net'),gross:sum('gross'),volume:sum('volume')};
+}
+const money=n=>n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const decimal=n=>num(n).toLocaleString('en-US',{maximumFractionDigits:8});
+const colName=i=>i>=26?colName(Math.floor(i/26)-1)+String.fromCharCode(i%26+65):String.fromCharCode(65+i);
+
+</script>
+<script>
+'use strict';
+const measuring=document.createElement('canvas').getContext('2d');
+const joinText=(items,sep='   ' )=>items.filter(Boolean).join(sep);
+const prefix=(key,val)=>val?key+val:'';
+function measure(cell,width,serif){
+ if(!cell.text)return 0;
+ measuring.font=`${cell.bold?'bold ':''}${cell.size}px ${serif?'"Times New Roman"':'Arial'}, "Microsoft YaHei"`;
+ const limit=Math.max(2,width-cell.padding*2-3);
+ let lines=0;
+ for(const part of cell.text.split('\n')){
+  lines++;
+  if(measuring.measureText(part).width<=limit) continue;
+  let line=0;
+  for(const word of part.match(/[\x21-\x7E]+|\s|./gu)||[]){
+   const w=measuring.measureText(word).width;
+   if(line&&line+w>limit){lines++;line=0}
+   if(w>limit){
+    for(const ch of word){
+     const n=measuring.measureText(ch).width;
+     if(line&&line+n>limit){lines++;line=0}
+     line+=n;
+    }
+   }else if(line||word.trim())line+=w;
+  }
+ }
+ return Math.ceil(cell.size*1.35*lines)+12;
+}
+function makeSheet(doc,data,settings,hidden=[]){
+ const d=viewData(data,hidden);
+ const {seller:s,buyer:b,goods:{items,columns},file:f,trade:t,bank,customs:c}=d;
+ const totalsNow=totals(d);
+ const show=k=>visible(hidden,'goods',k);
+ const [,accent,soft]=themes[settings.theme],serif=settings.style==='classic',compact=settings.style==='compact';
+ const ccy=f.currency, ship=joinText([prefix('From ',t.from),prefix('to ',t.to)],' ');
+ const term=joinText([t.term,t.place],' '),fullTerm=joinText([term,ship],'  ·  ');
+ const hasImage=items.some(p=>p.image);
+ const variable=columns.map(x=>['field_'+x.id,x.name.toUpperCase(),100]);
+ const baseCols=[['no','NO.',60],...(hasImage?[['image','PHOTO',90]]:[]),['name','DESCRIPTION',166],...(show('spec')||show('model')?[['spec','SPECIFICATION',184]]:[]),['qty','QTY',70],...variable,['unit','UNIT',72],['price','UNIT PRICE',105],['amount','AMOUNT',122],...(show('remark')?[['remark','REMARK',132]]:[])];
+ const packingCols=[['no','NO.',58],['marks','SHIPPING MARKS',98],['name','DESCRIPTION OF GOODS',183],['dim','SIZE (CM)',110],['packages','PACKAGES',92],['qty','QUANTITY',92],['gross','G.W. (KG)',80],['net','N.W. (KG)',105],['volume','VOLUME (CBM)',116],...variable].filter(([key])=>show(key));
+ const cdCols=[['no','项号',60],['hs','商品编码',112],['name','商品名称及规格型号',176],['qty','数量及单位',93],['price','单价',82],['amount','总价 / 币制',100],['origin','原产国',88],['country','最终目的国',102],['source','境内货源地',130],['exemption','征免',88],['elements','申报要素',162]].filter(([k])=>show(k));
+ const cols=doc==='cd'?cdCols:doc==='pl'?packingCols:baseCols;
+ const n=cols.length, widths=cols.map(a=>a[2]),rows=[];
+ // Preserve usable page proportions when optional columns have been hidden.
+ const stretch=Math.max(1,(doc==='cd'?1140:890)/widths.reduce((a,b)=>a+b,0));
+ widths.forEach((v,i)=>{widths[i]=Math.round(v*stretch)});
+ const idx=k=>cols.findIndex(a=>a[0]===k);
+ const ref=(key,i)=>colName(idx(key))+i;
+ const landscape=doc==='cd'||widths.reduce((x,y)=>x+y)>1100;
+ const cell=(text,opts)=>({text:String(text??''),...opts});
+ function row(h,cells,group,repeat=false,itemIndex){
+  let x=0,height=compact?Math.ceil(h*.86):h;
+  const spans=[];
+  for(const cell of cells){
+   cell.size=+( (cell.size||14)*settings.font/100 ).toFixed(2);
+   cell.padding??=10;
+   const end=x+(cell.span||1);
+   const width=widths.slice(x,end).reduce((a,b)=>a+b,0);
+   spans.push(width);
+   height=Math.max(height,measure(cell,width,serif));x=end;
+  }
+  if(x!==n)throw Error('无效的单据列数');
+  if(height<510||repeat){
+   rows.push({height,cells,group,repeat,itemIndex});
+   return;
+  }
+  // Excel caps row height. Keep oversized notes readable in continuation rows.
+  const pending=cells.map(c=>Array.from(c.text));
+  let first=true;
+  do{
+   let size=0;
+   const next=cells.map((c,i)=>{
+    const characters=pending[i];
+    const piece=first?{...c}:{...c,image:undefined,num:undefined,formula:undefined};
+    let lo=1,hi=characters.length;
+    while(lo<hi){
+     const mid=Math.ceil((lo+hi)/2);
+     piece.text=characters.slice(0,mid).join('');
+     if(measure(piece,spans[i],serif)<=475)lo=mid;
+     else hi=mid-1;
+    }
+    if(lo<characters.length&&/\w/.test(characters[lo-1])&&/\w/.test(characters[lo])){
+     const space=characters.lastIndexOf(' ',lo-1);
+     if(space>lo*.8)lo=space+1;
+    }
+    piece.text=characters.splice(0,lo).join('');
+    size=Math.max(size,measure(piece,spans[i],serif));
+    return piece;
+   });
+   rows.push({height:Math.max(first?h:34,size),cells:next,group,itemIndex});
+   first=false;
+  }while(pending.some(a=>a.length));
+ }
+ const centered={align:'center'},right={align:'right'},strong={bold:true,color:accent};
+ const label={bold:true,bg:'#f5f8fc',color:'#293e57'};
+ const full=(text,opts={},group='file',h=36)=>row(h,[cell(text,{span:n,...opts})],group);
+ const banner=(name,group)=>full(name,{...strong,bg:soft},group,36);
+ const pair=(title,value,group='trade',always=false)=>{
+  if(value||always) row(37,[cell(title,{...label,span:2}),cell(value,{span:n-2})],group);
+ };
+ const numeric=(num,opts={})=>cell(num===''?'':decimal(num),{...(num!==''?{num:+num}:{}),...centered,padding:5,...opts});
+ const cash=(v,opts={})=>cell(v===''?'':(+v===+num(v).toFixed(2)?money(+v):decimal(v)),{
+  ...right,...(v!==''?{num:+v,format:'#,##0.00######'}:{}),...opts});
+ const specs=p=>joinText([p.model,p.spec],' / ');
+ const head=()=>row(38,cols.map(([,text])=>cell(text,{...centered,padding:4,bg:accent,bold:true,color:'#ffffff',size:12.5})),'goods',true);
+ const netRoute=joinText([t.method,ship],'  ·  ');
+ const contact=joinText([prefix('Tel: ',s.tel),prefix('Email: ',s.email),prefix('Contact: ',s.contact)],'     |     ');
+ function letterhead(){
+  const logo=s.logo?[cell('',{image:s.logo,padding:4,border:'none'})]:[];
+  row(logo.length?59:49,[...logo,cell(s.name||s.cn,{span:n-logo.length,...strong,size:23,border:'none',align:logo.length?'left':'center',padding:7})],'seller');
+  const muted={...centered,size:13.5,color:'#45576b',border:'none'};
+  if(s.address) full(s.address,muted,'seller',28);
+  if(contact) full(contact,muted,'seller',32);
+  full(docs.find(i=>i[0]===doc)[2].toUpperCase(),{...centered,...strong,size:25,border:'both'},'file',55);
+ }
+ function buyerHead(){
+  const number=doc==='qt'?'Quotation No.':doc==='pi'?'PI No.':'Invoice No.';
+  const att=joinText([prefix('Attn: ',b.contact),prefix('Tel: ',b.tel),prefix('Email: ',b.email)],'   ');
+  const info=[
+   [(doc==='ci'?'Invoice To: ':'To: ')+b.name,number,doc==='pl'?f.ci:f[doc]],
+   [b.address,'Date',f.date],
+   [doc==='pl'?att:prefix('Email: ',b.email),doc==='pl'?'PO No.':'Currency',doc==='pl'?f.po:ccy]
+  ];
+  if(doc==='ci') info.push([joinText([term,t.payment],'  ·  '),'Origin',[...new Set(items.map(p=>p.origin).filter(Boolean))].join(', ')]);
+  info.forEach(([a,k,v],i)=>{
+   if(!v&&i===2&&doc==='pl'){if(a)full(a,{},'buyer');return}
+   const target=i===3?'goods':'file';
+   row(37,[cell(a,{span:n-2,bold:i===0,target:i===3?'trade':'buyer'}),cell(k,{...label,size:13.5,target}),cell(v,{size:13.5,target})],'buyer');
+  });
+  if(doc!=='pl'&&f.po)pair('Purchase Order',f.po,'file');
+  if(doc==='qt')for(const entry of f.extras)pair(entry.name,entry.value,'file',true);
+  if(doc!=='qt')pair('Consignee',b.consignee,'buyer');
+ }
+ function sales(){
+  head();const start=rows.length+1;
+  items.forEach((p,i)=>{
+   const r=rows.length+1;
+   const values={
+    no:numeric(i+1),image:cell('',{image:p.image,padding:4}),
+    name:cell(p.name,{...centered,padding:8}),spec:cell(specs(p),{...centered,padding:6}),qty:numeric(p.qty),unit:cell(p.unit,{...centered,padding:4}),price:cash(p.price),
+    amount:cash(totalsNow.parts[i]/100,{formula:`ROUND(${ref('qty',r)}*${ref('price',r)},2)`}),
+    remark:cell(p.remark,{...centered,padding:5})
+   };
+   row(hasImage?80:58,cols.map(([k])=>values[k]||cell(p.custom[k.slice(6)],centered)),'goods',false,i);
+  });
+  const a=idx('amount'),rest=n-a-1;
+  for(const [name,value] of totalsNow.fees)row(34,[cell(name,{...right,span:a}),cash(value/100),...(rest?[cell('',{span:rest})]:[])],'trade');
+  const sumStyle={...right,...strong,bg:soft,size:15};
+  const formula=`ROUND(SUM(${ref('amount',start)}:${ref('amount',rows.length)}),2)`;
+  row(42,[cell(doc==='sc'?'CONTRACT VALUE':'TOTAL',{...sumStyle,span:n-2}),cell(ccy,{...sumStyle,...centered}),cash(totalsNow.amount,{...sumStyle,formula,size:16})],'goods');
+ }
+ function packing(){
+  pair('Shipment',netRoute);
+  head();const start=rows.length+1;
+  const units=[...new Set(items.map(p=>p.unit))];
+  items.forEach((p,i)=>{
+   const values={no:numeric(i+1),marks:cell(p.marks,centered),name:cell(joinText([p.name,specs(p),p.pack],'\n'),centered),dim:cell(p.dim,centered),packages:numeric(p.packages),qty:numeric(p.qty),gross:numeric(p.gross),net:numeric(p.net),volume:numeric(p.volume)};
+   if(units.length>1)values.qty=cell(joinText([p.qty,p.unit],' '),centered);
+   row(65,cols.map(([k])=>values[k]||cell(p.custom[k.slice(6)],centered)),'goods',false,i);
+  });
+  const end=rows.length;
+  const firstNum=cols.findIndex(([k])=>k==='packages'||k==='qty');
+  const style={...strong,bg:soft,...centered};
+  row(42,[cell('TOTAL',{...style,span:firstNum,...right}),...cols.slice(firstNum).map(([k])=>
+   k==='qty'&&units.length>1?cell('—',style):Object.hasOwn(totalsNow,k)?numeric(totalsNow[k],{...style,formula:`SUM(${ref(k,start)}:${ref(k,end)})`}):cell('',style))],'goods');
+  const byType=(k,u)=>[...new Set(items.map(p=>p[u]))].map(type=>{
+   const total=items.filter(p=>p[u]===type).reduce((a,p)=>a+num(p[k]),0);
+   return joinText([decimal(total),type==='Carton'&&total!==1?'Cartons':type],' ');
+  }).join(', ');
+  if(show('packages'))pair('Total Packages',byType('packages','kind'),'goods');
+  pair('Total Quantity',byType('qty','unit'),'goods');
+ }
+ function bankDetails(){
+  const details=joinText([prefix('Beneficiary: ',bank.beneficiary),prefix('Bank: ',bank.name),prefix('Bank address: ',bank.address),prefix('Account No.: ',bank.account),prefix('SWIFT: ',bank.swift),bank.more],'\n');
+  if(details){banner('BANK INFORMATION','bank');full(details,{},'bank',50)}
+ }
+ function customs(){
+  const value=(...arr)=>arr.filter(Boolean).join(' / ');
+  const exporter=joinText([s.cn||s.name,s.credit&&`(${s.credit})`],' ');
+  const weight=k=>items.every(p=>p[k]!=='')?decimal(totalsNow[k]):'';
+  full('CUSTOMS DECLARATION DRAFT  /  报关资料草稿',{...centered,...strong,size:25,border:'bottom'},'customs',56);
+  full('仅供内部审核，未向海关申报。  For review only. Not an official customs declaration.',{...centered,color:'#945019',bg:'#fff7e7'},'customs',40);
+  if(visible(hidden,'customs','no'))banner('海关编号  '+(c.no||'未填写'),'customs');
+  const all=[
+   ['境内发货人',exporter,'出口日期',c.date||f.date,'备案号',c.record],
+   ['境外收货人',b.consignee||b.name,'运输方式',c.transport||t.method,'指运港',c.destination||t.to],
+   ['生产销售单位',c.producer||exporter,'监管方式',c.mode,'征免性质',c.tax],
+   ['合同协议号',f.sc,'贸易国（地区）',c.partner||b.country,'成交方式',t.term],
+   ['运输工具及航次',c.vessel,'提运单号',c.bill,'出境关别',c.port],
+   ['包装种类',[...new Set(items.map(p=>p.kind).filter(Boolean))].join(', '),'件数',weight('packages'),'运抵国（地区）',c.country||b.country],
+   ['净重 (kg)',weight('net'),'毛重 (kg)',weight('gross'),'随附单证',c.attachments],
+   ['运费',t.freight&&`${t.freight} ${ccy}`,'保费',t.premium&&`${t.premium} ${ccy}`,'杂费',t.extra&&`${t.extra} ${ccy}`]
+  ];
+  const keys=['seller.name','date','record','buyer.name','transport','destination','producer','mode','tax','file.sc','partner','trade.term','vessel','bill','port','goods.kind','goods.packages','country','goods.net','goods.gross','attachments','trade.freight','trade.premium','trade.extra'];
+  const entries=[];
+  all.forEach((v,j)=>{
+   for(let pos=0;pos<3;pos++){
+    const key=keys[3*j+pos],path=key.includes('.')?key:'customs.'+key;
+    if(!hidden.includes(path))entries.push([v[pos*2],v[pos*2+1],path.split('.')[0]]);
+   }
+  });
+  for(let i=0;i<entries.length;i+=3){
+   const group=entries.slice(i,i+3);
+   const spans=group.length===1?[2,n-2]:group.length===2?[1,Math.floor(n/2)-1,1,Math.ceil(n/2)-1]:
+    n>=9?[2,n-8,2,1,1,2]:[1,n-5,1,1,1,1];
+   row(42,group.flatMap(([k,v,target],j)=>[cell(k,{...label,span:spans[j*2],padding:6,target}),cell(v||'未填写',{span:spans[j*2+1],padding:6,target})]),'customs');
+  }
+  head();
+  items.forEach((p,i)=>{
+   const vals={no:i+1,hs:p.hs,name:value(p.name,specs(p)),qty:joinText([p.qty,p.unit],' '),price:p.price,amount:money(totalsNow.parts[i]/100)+' '+ccy,origin:p.origin,country:c.country||b.country,source:p.source,exemption:c.exemption,elements:p.elements};
+   row(70,cols.map(([k])=>cell(vals[k]||'未填写',{padding:6,...centered})),'goods',false,i);
+  });
+  const factories=[...new Set(items.map(p=>p.factory).filter(Boolean))];
+  if(factories.length)pair('生产商',factories.length===1?factories[0]:items.map((p,i)=>(i+1)+'. '+(p.factory||'未填写')).join(' / '),'goods');
+  if(visible(hidden,'customs','notes'))pair('标记唛码及备注',c.notes||[...new Set(items.map(p=>p.marks).filter(Boolean))].join(', '),'customs');
+  full('请逐项核对商品编码、数量、金额与申报要素。此草稿仅用于整理资料。',{size:13,color:'#536579'},'customs');
+ }
+ if(doc==='cd')customs();
+ else{
+  letterhead();
+  if(doc==='sc'){
+   pair('Contract No.',f.sc,'file',true);pair('Date',f.date,'file',true);pair('Purchase Order',f.po,'file');
+   for(const [title,party,g] of [['SELLER',s,'seller'],['BUYER',b,'buyer']]){
+    banner(title,g);pair('Company',party.name,g,true);pair('Address',party.address,g);
+    pair('Contact',joinText([party.contact,party.tel,party.email],'   ·   '),g);
+   }
+   full('The Seller and the Buyer agree to the following goods, prices and terms.',{border:'none'},'trade',43);
+  }else buyerHead();
+  if(doc==='pl')packing();
+  else{
+   sales();
+   if(doc==='ci')full(`SAY TOTAL: ${ccy} ${money(totalsNow.amount)} ONLY`,{},'goods',39);
+   if(doc==='sc')banner('BUSINESS TERMS','trade');
+   if(doc!=='ci'){pair('Delivery',t.delivery);pair('Trade Terms',fullTerm);pair('Payment',t.payment)}
+   if(doc==='qt'){
+    pair('MOQ',t.moq);
+    if(visible(hidden,'file','valid'))pair('Valid Until',f.forever?'No expiry':f.valid,'file');
+   }else{
+    if(doc!=='pi')pair('Shipment',netRoute);
+    if(doc==='sc'){pair('Insurance',t.insurance);pair('Additional Terms',t.terms)}
+    bankDetails();
+   }
+  }
+  if(doc==='ci'||doc==='sc'||doc==='pi'){
+   const half=Math.floor(n/2);
+   const sig={...strong,border:'top'};
+   row(74,doc==='sc'?[cell('For the Seller',{...sig,span:half}),cell('For the Buyer',{...sig,span:n-half})]:[cell('Authorized Signature / Stamp',{...sig,span:n})],'seller');
+  }
+ }
+ return {name:docs.find(i=>i[0]===doc)[2],widths,rows,accent,serif,landscape};
+}
+
+</script>
+<script>
+// All documents and reusable records form one atomic workspace snapshot.
+(() => {
+  'use strict';
+  // Keep different site paths from opening each other's workspaces by accident.
+  const suffix = /^https?:$/.test(location.protocol) ? ':' + new URL('.', location.href).pathname : '';
+  const key = 'TradeDocs.workspace.v1' + suffix;
+  let connection, revision = null, queue = Promise.resolve();
+  const error = (code, message) => Object.assign(new Error(message), {code});
+  const conflict = () => error('conflict', '其他窗口已更改工作台。请先备份本页数据，再刷新读取最新内容。');
+  function failure(e) {
+    if (e?.code === 'conflict' || e?.code === 'storage') return e;
+    if (e?.name === 'QuotaExceededError')
+      return error('quota', '本地存储空间不足。请先备份，再压缩图片或清理不需要的文件。');
+    return error('storage', '无法读写本地数据。请检查浏览器存储权限，并备份当前文件。');
+  }
+  function open() {
+    return new Promise((resolve, reject) => {
+      const request = indexedDB.open(key, 1);
+      request.onupgradeneeded = () => request.result.createObjectStore('snapshots');
+      request.onerror = () => reject(request.error);
+      request.onsuccess = () => {
+        const db = request.result;
+        db.onversionchange = () => db.close();
+        resolve(db);
+      };
+    });
+  }
+  function check(record, writing) {
+    if (record != null && (!record.revision || !record.data))
+      throw error('storage', '本地记录不完整，已停止写入。请先检查备份。');
+    if (writing && (record?.revision ?? null) !== revision) throw conflict();
+  }
+  function indexed(db, next) {
+    return new Promise((resolve, reject) => {
+      // Check and write in the same readwrite transaction to serialize other tabs.
+      const tx = db.transaction('snapshots', next ? 'readwrite' : 'readonly');
+      const store = tx.objectStore('snapshots');
+      const get = store.get('current');
+      tx.oncomplete = () => resolve(next || get.result);
+      tx.onabort = () => reject(tx.error);
+      get.onsuccess = () => {
+        try {
+          check(get.result, !!next);
+          if (next) store.put(next, 'current');
+        } catch (e) {
+          reject(e);
+          tx.abort();
+        }
+      };
+    });
+  }
+  function fallback(next) {
+    const run = () => {
+      const record = JSON.parse(localStorage.getItem(key));
+      check(record, !!next);
+      if (next) localStorage.setItem(key, JSON.stringify(next));
+      return next || record;
+    };
+    if (!navigator.locks) return run();
+    return navigator.locks.request(key, async () => {
+      // Allow the prior tab's storage event to reach this renderer.
+      await new Promise(resolve => setTimeout(resolve, 0));
+      return run();
+    });
+  }
+  async function connect() {
+    // Keep an existing fallback workspace accessible on subsequent launches.
+    try { if (localStorage.getItem(key) !== null) return null; } catch {}
+    try { return await open(); }
+    catch (e) {
+      if (e?.name === 'QuotaExceededError' || e?.name === 'VersionError') throw e;
+      return null;
+    }
+  }
+  function enqueue(next) {
+    const task = queue.then(async () => {
+      const db = await (connection ??= connect());
+      const record = await (db ? indexed(db, next) : fallback(next));
+      revision = record?.revision ?? null;
+      if (!next) return record?.data ?? null;
+    });
+    queue = task.catch(() => {});
+    return task.catch(e => { throw failure(e); });
+  }
+  window.tradeStore = {
+    load() { return enqueue(); },
+    async save(state) {
+      const token = Date.now().toString(36) + Math.random().toString(36).slice(2);
+      return enqueue({revision:token, data:structuredClone(state)});
+    }
+  };
+})();
+
+</script>
+<script>
+// Native .xlsx output, using the same rows, styles and logo as the preview.
+(() => {
+  'use strict';
+  const main = 'http://schemas.openxmlformats.org/spreadsheetml/2006/main';
+  const rel = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships';
+  const declaration = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+  const mime = 'application/vnd.openxmlformats-officedocument.spreadsheetml';
+  const encoder = new TextEncoder();
+  const escape = s => String(s ?? '').replace(/[^\t\n\r\x20-\uD7FF\uE000-\uFFFD\u{10000}-\u{10FFFF}]/gu, '')
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  // An Excel inline string cannot activate a formula, even when it starts with "=".
+  const inline = s => escape(s).replace(/_x([0-9a-f]{4})_/gi, '_x005F_x$1_');
+  const argb = s => 'FF' + s.slice(1).toUpperCase();
+  const round = n => Math.round(n * 100) / 100;
+  const col = n => (n > 26 ? col(Math.floor((n - 1) / 26)) : '') + String.fromCharCode(65 + (n - 1) % 26);
+
+  // Minimal ZIP writer. Files have known sizes and CRCs, so no data descriptors
+  // are needed. Stored entries keep the export available in older browsers.
+  const crcTable = Uint32Array.from({ length: 256 }, (_, x) => {
+    for (let i = 0; i < 8; i++) x = (x >>> 1) ^ (x & 1 ? 0xEDB88320 : 0);
+    return x;
+  });
+  async function archive(files) {
+    const body = [], directory = [];
+    let offset = 0, directorySize = 0;
+    for (const [path, content] of files) {
+      const name = encoder.encode(path);
+      const raw = typeof content === 'string' ? encoder.encode(declaration + content) : content;
+      let checksum = -1;
+      for (let i = 0; i < raw.length; i++) checksum = (checksum >>> 8) ^ crcTable[(checksum ^ raw[i]) & 255];
+      let payload = raw;
+      if (typeof CompressionStream === 'function' && typeof content === 'string' && raw.length > 512) {
+        try {
+          const stream = new Blob([raw]).stream().pipeThrough(new CompressionStream('deflate-raw'));
+          const compressed = new Uint8Array(await new Response(stream).arrayBuffer());
+          if (compressed.length < raw.length) payload = compressed;
+        } catch { /* Older engines support deflate but not raw deflate. */ }
+      }
+      const local = new DataView(new ArrayBuffer(30));
+      local.setUint32(0, 0x04034B50, true);
+      local.setUint16(4, 20, true);
+      local.setUint16(6, 0x800, true);
+      local.setUint16(8, payload === raw ? 0 : 8, true);
+      local.setUint16(12, 33, true); // 1980-01-01
+      local.setUint32(14, ~checksum, true);
+      local.setUint32(18, payload.length, true);
+      local.setUint32(22, raw.length, true);
+      local.setUint16(26, name.length, true);
+      body.push(local, name, payload);
+      const central = new DataView(new ArrayBuffer(46));
+      central.setUint32(0, 0x02014B50, true);
+      central.setUint16(4, 20, true);
+      new Uint8Array(central.buffer).set(new Uint8Array(local.buffer, 4), 6);
+      central.setUint32(42, offset, true);
+      directory.push(central, name);
+      offset += local.byteLength + name.length + payload.length;
+      directorySize += central.byteLength + name.length;
+    }
+    const end = new DataView(new ArrayBuffer(22));
+    end.setUint32(0, 0x06054B50, true);
+    end.setUint16(8, files.length, true);
+    end.setUint16(10, files.length, true);
+    end.setUint32(12, directorySize, true);
+    end.setUint32(16, offset, true);
+    return new Blob([...body, ...directory, end], { type: mime + '.sheet' });
+  }
+
+  function styleTable() {
+    // Keep Calibri 11 as the default style so that one width unit is 7 px.
+    const fonts = ['<font><sz val="11"/><name val="Calibri"/></font>'];
+    const fills = ['none', 'gray125'].map(f => `<fill><patternFill patternType="${f}"/></fill>`);
+    const borders = ['<border><left/><right/><top/><bottom/><diagonal/></border>'];
+    const formats = [];
+    const base = '<xf numFmtId="0" fontId="0" fillId="0" borderId="0"';
+    const xfs = [base + ' xfId="0"/>'];
+    function index(list, item) {
+      const found = list.indexOf(item);
+      return found < 0 ? list.push(item) - 1 : found;
+    }
+    function style(c, sheet) {
+      const font = index(fonts, '<font>' + (c.bold ? '<b/>' : '') +
+        `<sz val="${round((c.size || 14) * .75)}"/><color rgb="${argb(c.color || '#1d2b40')}"/>` +
+        `<name val="${sheet.serif ? 'Times New Roman' : 'Arial'}"/></font>`);
+      const fill = !c.bg || c.bg.toLowerCase() === '#ffffff' ? 0 :
+        index(fills, `<fill><patternFill patternType="solid"><fgColor rgb="${argb(c.bg)}"/><bgColor indexed="64"/></patternFill></fill>`);
+      const grid = !['none', 'top', 'bottom', 'both'].includes(c.border);
+      const edges = ['left', 'right', 'top', 'bottom'].map(side => {
+        const rule = c.border === side || (c.border === 'both' && ['top', 'bottom'].includes(side));
+        if (!rule && !grid) return `<${side}/>`;
+        return `<${side} style="${rule ? 'medium' : 'thin'}"><color rgb="${rule ? argb(sheet.accent) : 'FFCAD4E0'}"/></${side}>`;
+      });
+      const border = index(borders, '<border>' + edges.join('') + '<diagonal/></border>');
+      const format = c.format ? 164 + index(formats, c.format) : 0;
+      const fit = Number.isFinite(c.num) ? 'shrinkToFit="1"' : 'wrapText="1"';
+      return index(xfs, `<xf numFmtId="${format}" fontId="${font}" fillId="${fill}" borderId="${border}" xfId="0" ` +
+        'applyFont="1" applyFill="1" applyBorder="1" applyNumberFormat="1" applyAlignment="1">' +
+        `<alignment horizontal="${c.align || 'left'}" vertical="center" ${fit}/></xf>`);
+    }
+    function xml() {
+      const group = (name, list) => `<${name} count="${list.length}">${list.join('')}</${name}>`;
+      return `<styleSheet xmlns="${main}">` +
+        group('numFmts', formats.map((code, i) => `<numFmt numFmtId="${164 + i}" formatCode="${escape(code)}"/>`)) +
+        group('fonts', fonts) + group('fills', fills) + group('borders', borders) +
+        group('cellStyleXfs', [base + '/>']) + group('cellXfs', xfs) +
+        '<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+    }
+    return { style, xml };
+  }
+
+  function relationships(targets) {
+    return '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+      targets.map(([kind, target], i) => `<Relationship Id="rId${i + 1}" Type="${rel}/${kind}" Target="${target}"/>`).join('') +
+      '</Relationships>';
+  }
+
+  function logo(data, widths, x, y, span, rowHeight, padding, id) {
+    const bytes = Uint8Array.from(atob(data.slice(data.indexOf(',') + 1)), ch => ch.charCodeAt(0));
+    const png = new DataView(bytes.buffer);
+    if (bytes.length < 24 || png.getUint32(0) !== 0x89504E47) throw new Error('请使用 PNG 格式的公司标志');
+    const w = png.getUint32(16), h = png.getUint32(20);
+    if (!w || !h) throw new Error('公司标志尺寸无效，请重新选择图片');
+    const space = widths.slice(x, x + span).reduce((a, b) => a + b, 0);
+    const scale = Math.min(Math.max(1, space - padding * 2) / w, Math.max(1, rowHeight - 8) / h);
+    let left = Math.max(0, (space - w * scale) / 2);
+    while (widths[x] && left >= widths[x]) left -= widths[x++];
+    const emu = px => Math.round(px * 9525);
+    const drawing = `<xdr:oneCellAnchor><xdr:from><xdr:col>${x}</xdr:col><xdr:colOff>${emu(left)}</xdr:colOff>` +
+      `<xdr:row>${y}</xdr:row><xdr:rowOff>${emu((rowHeight - h * scale) / 2)}</xdr:rowOff></xdr:from>` +
+      `<xdr:ext cx="${emu(w * scale)}" cy="${emu(h * scale)}"/><xdr:pic><xdr:nvPicPr>` +
+      `<xdr:cNvPr id="${id}" name="Logo ${id}"/><xdr:cNvPicPr><a:picLocks noChangeAspect="1"/></xdr:cNvPicPr>` +
+      `</xdr:nvPicPr><xdr:blipFill><a:blip r:embed="rId${id}"/><a:stretch><a:fillRect/></a:stretch></xdr:blipFill>` +
+      '<xdr:spPr><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></xdr:spPr></xdr:pic><xdr:clientData/></xdr:oneCellAnchor>';
+    return { bytes, drawing };
+  }
+
+  function sheetName(name, used) {
+    const valid = String(name || '').replace(/[\\:*?\[\]\/\x00-\x1f]/g, ' ').trim().replace(/^'+|'+$/g, '') || 'Sheet';
+    let label = valid.slice(0, 31).trimEnd().replace(/'+$/, '');
+    for (let i = 2; used.has(label.toLowerCase()); i++) {
+      const suffix = ' ' + i;
+      label = valid.slice(0, 31 - suffix.length) + suffix;
+    }
+    used.add(label.toLowerCase());
+    return label;
+  }
+
+  window.tradeXlsx = async function tradeXlsx(sheets) {
+    if (!sheets.length) throw new Error('暂无可导出的单据');
+    const files = [], sheetList = [], titles = [], targets = [], types = [], used = new Set(['history']);
+    const add = (path, data, kind) => {
+      files.push([path, data]);
+      if (kind) types.push(`<Override PartName="/${path}" ContentType="${kind}+xml"/>`);
+    };
+    const styles = styleTable();
+    sheets.forEach((s, i) => {
+      const id = i + 1, name = sheetName(s.name, used);
+      const { widths, rows } = s;
+      const range = `A1:${col(widths.length)}${rows.length}`;
+      const quoted = "'" + escape(name.replace(/'/g, "''")) + "'!";
+      const define = (key, value) => titles.push(`<definedName name="_xlnm.${key}" localSheetId="${i}">${quoted}${value}</definedName>`);
+      define('Print_Area', '$A$1:$' + col(widths.length) + '$' + rows.length);
+      sheetList.push(`<sheet name="${escape(name)}" sheetId="${id}" r:id="rId${id}"/>`);
+      targets.push(['worksheet', `worksheets/sheet${id}.xml`]);
+      const columns = widths.map((px, j) =>
+        `<col min="${j + 1}" max="${j + 1}" width="${Math.min(255, Math.round(px * 256 / 7) / 256)}" customWidth="1"/>`);
+      const merges = [], pictures = [], pictureTargets = [];
+      const data = rows.map((row, y) => {
+        let x = 0;
+        const r = y + 1;
+        const height = Math.min(409, round((row.height + 2) * .75));
+        const cells = [];
+        for (const c of row.cells) {
+          const span = c.span || 1;
+          const ref = col(x + 1) + r;
+          const style = styles.style(c, s);
+          if (c.image) {
+            const picture = pictures.length + 1;
+            const { bytes, drawing } = logo(c.image, widths, x, y, span, height / .75, c.padding ?? 9, picture);
+            pictures.push(drawing);
+            const file = `media/logo${id}_${picture}.png`;
+            add('xl/' + file, bytes);
+            pictureTargets.push(['image', '../' + file]);
+          }
+          const start = `<c r="${ref}" s="${style}"`;
+          if (Number.isFinite(c.num) || c.formula) {
+            const calc = c.formula ? `<f>${escape(c.formula)}</f>` : '';
+            const cached = Number.isFinite(c.num) ? `<v>${c.num}</v>` : '';
+            cells.push(start + '>' + calc + cached + '</c>');
+          } else if (c.text != null && c.text !== '') {
+            if (String(c.text).length > 32767) throw new Error(`${name} 的 ${ref} 超过 Excel 单元格长度限制`);
+            cells.push(start + ` t="inlineStr"><is><t xml:space="preserve">${inline(c.text)}</t></is></c>`);
+          } else cells.push(start + '/>');
+          if (span > 1) {
+            merges.push(`<mergeCell ref="${ref}:${col(x + span)}${r}"/>`);
+            // Style all covered cells to preserve edge borders in Excel and WPS.
+            for (let n = 2; n <= span; n++) cells.push(`<c r="${col(x + n)}${r}" s="${style}"/>`);
+          }
+          x += span;
+        }
+        return `<row r="${r}" ht="${height}" customHeight="1">${cells.join('')}</row>`;
+      });
+      const repeat = rows.findIndex(row => row.repeat) + 1;
+      if (repeat) define('Print_Titles', '$' + repeat + ':$' + repeat);
+      if (pictures.length) {
+        const file = `drawing${id}.xml`;
+        add(`xl/worksheets/_rels/sheet${id}.xml.rels`, relationships([['drawing', '../drawings/' + file]]));
+        add(`xl/drawings/_rels/${file}.rels`, relationships(pictureTargets));
+        add('xl/drawings/' + file, '<xdr:wsDr xmlns:xdr="http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing" ' +
+          `xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="${rel}">${pictures.join('')}</xdr:wsDr>`,
+          'application/vnd.openxmlformats-officedocument.drawing');
+      }
+      add(`xl/worksheets/sheet${id}.xml`, `<worksheet xmlns="${main}" xmlns:r="${rel}">` +
+        `<sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><dimension ref="${range}"/>` +
+        '<sheetViews><sheetView showGridLines="0" workbookViewId="0"/></sheetViews><sheetFormatPr defaultRowHeight="15"/>' +
+        `<cols>${columns.join('')}</cols><sheetData>${data.join('')}</sheetData>` +
+        (merges.length ? `<mergeCells count="${merges.length}">${merges.join('')}</mergeCells>` : '') +
+        '<printOptions horizontalCentered="1"/><pageMargins left="0.35" right="0.35" top="0.45" bottom="0.45" header="0.2" footer="0.2"/>' +
+        `<pageSetup paperSize="9" orientation="${s.landscape ? 'landscape' : 'portrait'}" fitToWidth="1" fitToHeight="0"/>` +
+        (pictures.length ? '<drawing r:id="rId1"/>' : '') + '</worksheet>', mime + '.worksheet');
+    });
+    targets.push(['styles', 'styles.xml']);
+    add('_rels/.rels', relationships([['officeDocument', 'xl/workbook.xml']]));
+    add('xl/workbook.xml', `<workbook xmlns="${main}" xmlns:r="${rel}"><bookViews><workbookView/></bookViews>` +
+      `<sheets>${sheetList.join('')}</sheets><definedNames>${titles.join('')}</definedNames>` +
+      '<calcPr calcId="0" fullCalcOnLoad="1"/></workbook>', mime + '.sheet.main');
+    add('xl/_rels/workbook.xml.rels', relationships(targets));
+    add('xl/styles.xml', styles.xml(), mime + '.styles');
+    add('[Content_Types].xml', '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
+      '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
+      '<Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/>' +
+      types.join('') + '</Types>');
+    return archive(files);
+  };
+})();
+
+</script>
+<script>
+// Self-contained PDF writer. Text stays searchable and the table rules are vector paths.
+// The only bitmap data are the seller's logo and masks for non-standard glyphs.
+(() => {
+  'use strict';
+  const enc = new TextEncoder();
+  const bytes = s => enc.encode(s);
+  const pt = n => Number(n.toFixed(3));
+  const hex = n => n.toString(16).padStart(2, '0');
+  const rgb = color => color.slice(1).match(/../g).map(pair => pt(parseInt(pair,16)/255)).join(' ');
+
+  function writer() {
+    const objects = [null];
+    const add = body => objects.push(body) - 1;
+    const set = (id, body) => objects[id] = body;
+    const stream = (dict, data) => add({dict, data:typeof data === 'string' ? bytes(data) : data});
+    async function pack(obj) {
+      if(typeof obj==='string') return obj;
+      let {dict,data} = obj;
+      if(data.length>512 && !dict.includes('/Filter') && typeof CompressionStream==='function') {
+        try {
+          const compressed = new Blob([data]).stream().pipeThrough(new CompressionStream('deflate'));
+          const out = new Uint8Array(await new Response(compressed).arrayBuffer());
+          if(out.length<data.length) {
+            dict += ' /Filter /FlateDecode';
+            data = out;
+          }
+        } catch { /* PDF permits uncompressed streams on older browsers. */ }
+      }
+      return new Blob([`<< /Length ${data.length} ${dict} >>\nstream\n`, data, '\nendstream']);
+    }
+    async function finish(root) {
+      const parts = [bytes('%PDF-1.6\n%âãÏÓ\n')];
+      let offset = parts[0].length;
+      const xref = ['0000000000 65535 f \n'];
+      for (let first=1; first<objects.length; first+=32) {
+        const batch = await Promise.all(objects.slice(first,first+32).map(pack));
+        for(let i=0;i<batch.length;i++) {
+          const obj = new Blob([(first+i)+' 0 obj\n', batch[i], '\nendobj\n']);
+          xref.push(String(offset).padStart(10,'0')+' 00000 n \n');
+          parts.push(obj);
+          offset += obj.size;
+        }
+      }
+      parts.push(`xref\n0 ${objects.length}\n`, ...xref,
+        `trailer\n<< /Size ${objects.length} /Root ${root} 0 R >>\nstartxref\n${offset}\n%%EOF\n`);
+      return new Blob(parts, {type:'application/pdf'});
+    }
+    return {add, set, stream, finish};
+  }
+
+  // PDF core fonts, printable ASCII advance widths in thousandths of an em.
+  const names = ['Helvetica','Helvetica-Bold','Times-Roman','Times-Bold'];
+  const metrics = [
+    [278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584],
+    [278,333,474,556,556,889,722,238,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,333,333,584,584,584,611,975,722,722,722,722,667,611,778,722,278,556,722,611,833,722,778,667,778,722,667,611,722,667,944,667,667,611,333,278,333,584,556,333,556,611,556,611,556,333,611,611,278,278,556,278,889,611,611,611,611,389,556,333,611,556,778,556,556,500,389,280,389,584],
+    [250,333,408,500,500,833,778,180,333,333,500,564,250,333,250,278,500,500,500,500,500,500,500,500,500,500,278,278,564,564,564,444,921,722,667,667,722,611,556,722,722,333,389,722,611,889,722,722,556,722,667,556,611,722,722,944,722,722,611,333,278,333,469,500,333,444,500,444,500,444,333,500,500,278,278,500,278,778,500,500,500,500,333,389,278,500,500,722,500,500,444,480,200,480,541],
+    [250,333,555,500,500,1000,833,278,333,333,500,570,250,333,250,278,500,500,500,500,500,500,500,500,500,500,333,333,570,570,570,500,930,722,667,722,722,667,611,778,778,389,500,778,667,944,722,778,611,778,722,556,667,722,722,1000,722,722,667,333,278,333,581,500,333,500,556,444,556,444,333,500,556,278,333,556,278,833,556,500,556,556,444,389,333,556,500,722,500,500,444,394,220,394,520]
+  ];
+
+  // Build compact Type 3 subsets from glyphs actually used. This avoids shipping a
+  // multi-megabyte CJK font, and keeps text selectable even on a PC without it.
+  function typefaces(pdf) {
+    const canvas = document.createElement('canvas');
+    const ctx = canvas.getContext('2d',{willReadFrequently:true});
+    const em = 96, side = 160, left = 20, baseline = 110;
+    canvas.width = canvas.height = side;
+    const faces = names.map(name => pdf.add(`<< /Type /Font /Subtype /Type1 /BaseFont /${name} /Encoding /WinAnsiEncoding >>`));
+    const groups = [], lookup = new Map();
+    function glyph(ch,face) {
+      const cp = ch.codePointAt(0);
+      if(cp>=32 && cp<=126) return {face, code:cp, width:metrics[face][cp-32]};
+      const key = face + ch;
+      if(lookup.has(key)) return lookup.get(key);
+      let group = groups.at(-1);
+      if(!group || group.length === 96) {
+        groups.push(group = []);
+        faces.push(pdf.add());
+      }
+      ctx.font = (face%2?'bold ':'') + em + 'px ' +
+        (face>=2?'"Times New Roman", SimSun, serif':'Arial, "Microsoft YaHei", sans-serif');
+      const width = Math.round(ctx.measureText(ch).width * 1000 / em);
+      ctx.clearRect(0,0,side,side);
+      ctx.fillText(ch,left,baseline);
+      const rgba = ctx.getImageData(0,0,side,side).data;
+      const mask = new Uint8Array(side*side/8);
+      for(let i=0; i<side*side; i++) {
+        if(rgba[4*i+3]>=110) mask[i>>3] |= 128>>(i%8);
+      }
+      const image = pdf.stream(`/Type /XObject /Subtype /Image /ImageMask true /Width ${side} /Height ${side} /BitsPerComponent 1 /Decode [1 0]`,mask);
+      const code = group.length+1, scale = pt(1000*side/em);
+      const proc = pdf.stream('',`${width} 0 -250 -550 1500 1200 d1\nq ${scale} 0 0 ${scale} ${pt(-left*1000/em)} ${pt((baseline-side)*1000/em)} cm /G${code} Do Q`);
+      let unicode = '';
+      for(let i=0;i<ch.length;i++) unicode += ch.charCodeAt(i).toString(16).padStart(4,'0');
+      const data = {face:faces.length-1,code,width,proc,image,unicode};
+      group.push(data);
+      lookup.set(key,data);
+      return data;
+    }
+    function embed() {
+      for(const group of groups) {
+        const id = group[0].face;
+        const cmap = pdf.stream('',`/CIDInit /ProcSet findresource begin
+12 dict begin begincmap
+/CIDSystemInfo << /Registry (Adobe) /Ordering (UCS) /Supplement 0 >> def
+/CMapName /TradeGlyphs${id} def /CMapType 2 def
+1 begincodespacerange <00> <ff> endcodespacerange
+${group.length} beginbfchar
+${group.map(g=>'<'+hex(g.code)+'> <'+g.unicode+'>').join('\n')}
+endbfchar
+endcmap CMapName currentdict /CMap defineresource pop end end`);
+        pdf.set(faces[id],`<< /Type /Font /Subtype /Type3 /Name /F${id}
+/FontBBox [-250 -550 1500 1200] /FontMatrix [0.001 0 0 0.001 0 0]
+/FirstChar 1 /LastChar ${group.length} /Widths [${group.map(g=>g.width).join(' ')}]
+/Encoding << /Type /Encoding /Differences [1 ${group.map(g=>'/u'+g.code).join(' ')}] >>
+/Resources << /XObject << ${group.map(g=>'/G'+g.code+' '+g.image+' 0 R').join(' ')} >> >>
+/CharProcs << ${group.map(g=>'/u'+g.code+' '+g.proc+' 0 R').join(' ')} >>
+/ToUnicode ${cmap} 0 R >>`);
+      }
+      return faces.map((id,i)=>'/F'+i+' '+id+' 0 R').join(' ');
+    }
+    return {glyph, embed};
+  }
+
+  function linesFor(text,face,fonts,limit) {
+    const lines = [];
+    for (const paragraph of text.replace(/\r\n?/g,'\n').replace(/\t/g,'    ').replace(/[\x00-\x09\x0b-\x1f\x7f]/g,'').split('\n')) {
+      let glyphs = [], width = 0, cut = 0;
+      const flush = n => {
+        const head = glyphs.splice(0,n);
+        while(head.at(-1)?.space) head.pop();
+        lines.push({glyphs:head, width:head.reduce((sum,g)=>sum+g.width,0)});
+        width = glyphs.reduce((sum,g)=>sum+g.width,0);
+        cut = 0;
+      };
+      for (const ch of paragraph) {
+        const g = fonts.glyph(ch,face);
+        const wide = /[\u2e80-\u9fff\uac00-\ud7af\uff00-\uffef]/.test(ch);
+        if(wide && !/[。，、；：！？）〉》」』】]/.test(ch)) cut = glyphs.length;
+        if(glyphs.length && width+g.width > limit) {
+          flush(ch===' ' ? glyphs.length : cut || glyphs.length);
+          if(ch===' ') continue;
+        }
+        glyphs.push(ch===' ' ? {...g,space:true} : g);
+        width += g.width;
+        if(wide || /[ \-\/]/.test(ch)) cut = glyphs.length;
+      }
+      if(glyphs.length || !paragraph) flush(glyphs.length);
+    }
+    return lines;
+  }
+
+  function prepare(sheet, fonts) {
+    return sheet.rows.map(row => {
+      let height = row.height, x = 0, col = 0;
+      const cells = row.cells.map(cell => {
+        let width = 0;
+        for(let i=0; i<(cell.span || 1);i++) width += sheet.widths[col++];
+        const padding = Math.min(cell.padding ?? 9, width*0.25);
+        const available = width - padding*2;
+        const face = (sheet.serif ? 2 : 0) + (cell.bold ? 1 : 0);
+        const text = String(cell.text ?? cell.num ?? '');
+        let size = cell.size || 14;
+        let lines = linesFor(text,face,fonts,1000*available/size);
+        if(lines.length > 1 && cell.num != null && !text.includes('\n')) {
+          const fitted = linesFor(text,face,fonts,Infinity);
+          const fittedSize = 1000*available/fitted[0].width;
+          if(fittedSize>=size*.77) {
+            size = Math.min(size,fittedSize);
+            lines = fitted;
+          }
+        }
+        const lineHeight = size*1.3;
+        if(!cell.image) height = Math.max(height,lines.length*lineHeight+7);
+        x += width;
+        return {...cell, x:x-width, width, size, padding, lines, lineHeight};
+      });
+      return {cells, height, repeat:row.repeat};
+    });
+  }
+
+  // Keep normal rows intact. Break an unusually long field on a line boundary
+  // instead of truncating the text or pushing an entire row off the page.
+  function divide(row,limit) {
+    if(row.height <= limit) return [row];
+    const chunks = [];
+    for(let i=0;;i++) {
+      let height = 0, any = false;
+      const cells = row.cells.map(cell => {
+        const count = Math.max(1,Math.floor((limit-7)/cell.lineHeight));
+        const lines = cell.lines.slice(i*count,(i+1)*count);
+        if(lines.length) any = true;
+        height = Math.max(height,lines.length*cell.lineHeight+7);
+        return {...cell,lines,image:i===0?cell.image:undefined};
+      });
+      if(!any) break;
+      chunks.push({cells, height});
+    }
+    return chunks;
+  }
+
+  function paginate(rows,limit) {
+    const pages = [[]];
+    let remaining = limit, header;
+    const push = row => {
+      pages.at(-1).push(row);
+      remaining -= row.height;
+    };
+    for(let i=0; i<rows.length; i++) {
+      const row = rows[i], next = rows[i+1];
+      if(row.repeat || row.cells.length !== header?.cells.length) header = null;
+      const reserve = header?.height || 0;
+      const title = row.repeat || (row.cells.length===1 && row.cells[0].bold);
+      const endOfTable = header && next && next.cells.length!==row.cells.length;
+      const chunks = divide(row,limit-reserve);
+      for(const chunk of chunks) {
+        const withNext = next && (title || endOfTable) && chunks.length===1 ? chunk.height+next.height : Infinity;
+        if(remaining < chunk.height || (withNext<=limit-reserve && remaining<withNext)) {
+          pages.push([]);
+          remaining = limit;
+          if(header) push(header);
+        }
+        push(chunk);
+      }
+      if(row.repeat && row.height<limit*.35) header = row;
+    }
+    return pages;
+  }
+
+  async function embedImage(pdf, src, bg) {
+    if(!/^data:image\/(png|jpeg);base64,/i.test(src)) throw new Error('Logo 格式不支持，请重新选择 PNG 图片。');
+    const img = new Image();
+    img.src = src;
+    await img.decode();
+    const canvas = document.createElement('canvas');
+    const factor = Math.min(1,1800/Math.max(img.naturalWidth,img.naturalHeight));
+    const w = canvas.width = Math.max(1,Math.round(img.naturalWidth*factor));
+    const h = canvas.height = Math.max(1,Math.round(img.naturalHeight*factor));
+    const ctx = canvas.getContext('2d',{alpha:false});
+    ctx.fillStyle = bg || '#ffffff';
+    ctx.fillRect(0,0,w,h);
+    ctx.drawImage(img,0,0,w,h);
+    const jpg = atob(canvas.toDataURL('image/jpeg',.98).split(',')[1]);
+    const id = pdf.stream(`/Type /XObject /Subtype /Image /ColorSpace /DeviceRGB /Width ${w} /Height ${h} /BitsPerComponent 8 /Filter /DCTDecode`,
+      Uint8Array.from(jpg,c=>c.charCodeAt(0)));
+    return {id,w,h};
+  }
+
+  function drawLine(ops,line,size,x,y,color) {
+    if(!line.glyphs.length) return;
+    let face, run = '';
+    ops.push(`BT ${rgb(color)} rg ${pt(x)} ${pt(y)} Td`);
+    for(const g of line.glyphs) {
+      if(face!==g.face) {
+        if(run) ops.push('<'+run+'> Tj');
+        face=g.face;
+        run='';
+        ops.push(`/F${face} ${pt(size)} Tf`);
+      }
+      run += hex(g.code);
+    }
+    ops.push('<'+run+'> Tj ET');
+  }
+
+  function drawPage(rows, sheet, height, scale, left, top, images) {
+    const fill=[], rules=[], accents=[], content=[];
+    let y = height-top;
+    for(const row of rows) {
+      const h = row.height*scale;
+      y -= h;
+      for(const cell of row.cells) {
+        const x = left+cell.x*scale, w=cell.width*scale;
+        const rect = `${pt(x)} ${pt(y)} ${pt(w)} ${pt(h)} re`;
+        if(cell.bg) fill.push(`${rgb(cell.bg)} rg ${rect} f`);
+        if(!cell.border) rules.push(rect);
+        else if(cell.border!=='none') {
+          const rule = v => accents.push(`${pt(x)} ${pt(v)} m ${pt(x+w)} ${pt(v)} l`);
+          if(cell.border!=='bottom') rule(y+h);
+          if(cell.border!=='top') rule(y);
+        }
+        const pad = cell.padding*scale;
+        if(cell.image) {
+          const {id,w:iw,h:ih} = images.get(cell.image);
+          const fit = Math.min((w-2*pad)/iw, (h-6*scale)/ih);
+          const dx = cell.align==='right' ? w-pad-iw*fit : cell.align==='left' ? pad : (w-iw*fit)/2;
+          content.push(`q ${pt(iw*fit)} 0 0 ${pt(ih*fit)} ${pt(x+dx)} ${pt(y+(h-ih*fit)/2)} cm /I${id} Do Q`);
+          continue;
+        }
+        const size = cell.size*scale, leading = cell.lineHeight*scale;
+        let mid = y+(h+(cell.lines.length-1)*leading)/2;
+        for(const line of cell.lines) {
+          const fs = Math.min(size, (w-2*pad)*1000/(line.width||1));
+          const textWidth = line.width*fs/1000;
+          const offset = cell.align==='center' ? (w-textWidth)/2 : cell.align==='right' ? w-pad-textWidth : pad;
+          drawLine(content,line,fs,x+offset,mid-.335*fs,cell.color || '#1d2b40');
+          mid -= leading;
+        }
+      }
+    }
+    return [
+      ...fill, rgb('#cad4e0')+' RG 0.42 w',...rules,'S',
+      rgb(sheet.accent)+' RG 1.1 w',...accents,'S',...content
+    ];
+  }
+
+  window.tradePdf = async sheets => {
+    const pdf = writer(), fonts = typefaces(pdf);
+    const root = pdf.add(), tree = pdf.add(), resources = pdf.add();
+    const pages = [], images = new Map();
+    for(const sheet of sheets) {
+      const [width,height] = sheet.landscape ? [841.89,595.28] : [595.28,841.89];
+      const rows = prepare(sheet,fonts);
+      const total = sheet.widths.reduce((a,b)=>a+b,0);
+      const top = 31, available = height-2*top;
+      const contentHeight = rows.reduce((a,r)=>a+r.height,0);
+      let scale = (width-54)/total;
+      // Avoid spilling a signature row or a small footer onto a second page.
+      if(contentHeight*scale<=available*1.09) scale = Math.min(scale,available/(contentHeight+0.01));
+      const left = (width-total*scale)/2;
+      const groups = paginate(rows,available/scale);
+      for(const row of rows) {
+        for(const cell of row.cells) {
+          if(cell.image && !images.has(cell.image)) images.set(cell.image,await embedImage(pdf,cell.image,cell.bg));
+        }
+      }
+      for(let index=0;index<groups.length;index++) {
+        const ops = drawPage(groups[index],sheet,height,scale,left,top,images);
+        if(groups.length>1) {
+          const label = linesFor(`${sheet.name}    ${index+1} / ${groups.length}`,0,fonts,Infinity)[0];
+          drawLine(ops,label,8,width-left-label.width*.008,14,'#61748b');
+        }
+        const stream = pdf.stream('',ops.join('\n'));
+        pages.push(pdf.add(`<< /Type /Page /Parent ${tree} 0 R /MediaBox [0 0 ${width} ${height}] /Resources ${resources} 0 R /Contents ${stream} 0 R >>`));
+      }
+    }
+    const refs = [...images.values()].map(({id})=>`/I${id} ${id} 0 R`).join(' ');
+    pdf.set(resources,`<< /Font << ${fonts.embed()} >> /XObject << ${refs} >> >>`);
+    pdf.set(tree,`<< /Type /Pages /Count ${pages.length} /Kids [${pages.map(id=>id+' 0 R').join(' ')}] >>`);
+    pdf.set(root,`<< /Type /Catalog /Pages ${tree} 0 R >>`);
+    return pdf.finish(root);
+  };
+})();
+
+</script>
+<script>
+'use strict';
+let folded=new Set(['trade','bank','customs']), section='seller', compactCards=new Set();
+const requiredFields=['seller.name','buyer.name','goods.name','goods.qty','goods.unit','goods.price','file.currency','file.date','file.qt','file.pi','file.sc','file.ci'];
+const isVisible=(g,k)=>visible(state.hidden,g,k);
+const readPath=path=>path.split('.').reduce((obj,k)=>obj[k],data());
+function writePath(path,value){
+ const keys=path.split('.'),key=keys.pop();
+ keys.reduce((obj,k)=>obj[k],data())[key]=value;
+}
+function formField(group,definition,pos){
+ const [k,label,mode,list]=definition;
+ if(!isVisible(group,k))return '';
+ const path=(group==='goods'?`goods.items.${pos}`:group)+'.'+k;
+ const val=readPath(path)??'',id='f-'+path.replaceAll('.','-');
+ const name=`<label for="${id}">${label}</label>`;
+ const cfg=`id="${id}" data-path="${path}" autocomplete="off"`;
+ if(mode==='image')return `<div class="field full"><span class="label">${label}</span>
+  <div class="upload ${val?'uploaded':''}" data-drop="${path}">
+   ${val?`<img src="${esc(val)}" alt="${label}"><label for="${id}">更换${k==='logo'?' Logo':'图片'}</label><i></i>${btn('removeImage','Trash2','','icon-only','移除图片',path)}`:`<label for="${id}">${ic('CloudUpload',19)} 上传${k==='logo'?' Logo':'图片'} <small>PNG / JPG</small></label>`}
+   <input ${cfg} type="file" accept="image/png,image/jpeg,image/webp" aria-label="上传${label}" hidden>
+  </div></div>`;
+ const number=mode==='number'||mode==='int';
+ const render=mode==='area'?`<textarea ${cfg} rows="2" maxlength="4000">${esc(val)}</textarea>`:
+  `<input ${cfg} value="${esc(val)}" type="${mode==='date'?'date':number?'number':'text'}" ${number?`min="0" max="999999999999" step="${mode==='int'?1:'any'}"`:'maxlength="500"'} ${list?`list="l-${id}"`:''} ${k==='valid'&&data().file.forever?'disabled':''}>`+
+  (list?`<datalist id="l-${id}">${list.map(v=>`<option value="${v}"></option>`).join('')}</datalist>`:'');
+ return `<div class="field ${['area','full'].includes(mode)?'full':''}">${name}${render}</div>`;
+}
+function formGrid(group,defs=fields[group],pos){
+ return `<div class="grid">${defs.map(def=>formField(group,def,pos)).join('')}</div>`;
+}
+function fileForm(){
+ const f=data().file;
+ return `<div class="field"><label for="base">统一编号（不含单据前缀）</label><div class="inline">
+  <input id="base" data-path="file.base" value="${esc(f.base)}" maxlength="100">
+  ${btn('number','RefreshCw','一键生成编号','soft')}</div></div>
+  ${formGrid('file')}
+  ${isVisible('file','valid')?`<label class="tick"><input type="checkbox" data-path="file.forever" ${f.forever?'checked':''}> 报价长期有效</label>`:''}
+  <details class="subform" ${f.extras.length?'open':''}><summary>报价单自定义字段 ${ic('ChevronDown',16)}</summary>
+   ${f.extras.map(({name,value},i)=>`<div class="inline extra">
+    <input value="${esc(name)}" data-path="file.extras.${i}.name" placeholder="字段名" maxlength="60" aria-label="报价字段名称">
+    <input value="${esc(value)}" data-path="file.extras.${i}.value" placeholder="内容" maxlength="500" aria-label="报价字段值">
+    ${btn('removeExtra','X','','icon-only','删除字段',i)}</div>`).join('')}
+   ${btn('addExtra','Plus','添加报价字段','add')}
+  </details>`;
+}
+function itemCard(p,i,arr){
+ const field=(k)=>fields.goods.findIndex(a=>a[0]===k);
+ const packaging=fields.goods.slice(field('pack'),field('hs'));
+ const declaration=fields.goods.slice(field('hs'));
+ const sub=(title,defs,key)=>defs.some(([k])=>isVisible('goods',k))?`<details class="subform" data-part="${i}-${key}" ${expanded.has(`${i}-${key}`)?'open':''}>
+  <summary>${title}${ic('ChevronDown',16)}</summary>
+  ${formGrid('goods',defs,i)}${key==='packing'&&isVisible('goods','dim')&&isVisible('goods','volume')&&isVisible('goods','packages')?btn('calcVolume','Calculator','按尺寸和箱数计算体积','link','',i):''}
+  </details>`:'';
+ return `<div class="item" id="item-${i}">
+  <div class="itemTitle"><button type="button" class="foldItem ${compactCards.has(i)?'closed':''}" data-do="foldItem" data-val="${i}">${ic('ChevronDown',15)} 商品 ${i+1}</button>
+   <b id="sub-${i}">${money(cents(p.qty,p.price)/100)}</b>
+   ${btn('itemMenu','Ellipsis','','icon-only','商品操作',i)}
+  </div>
+  <div class="itemBody" ${compactCards.has(i)?'hidden':''}>
+   ${formGrid('goods',fields.goods.slice(0,field('pack')),i)}
+   ${data().goods.columns.length?`<div class="grid">${data().goods.columns.map(c=>`<div class="field"><label>${esc(c.name)}<input data-path="goods.items.${i}.custom.${c.id}" value="${esc(p.custom[c.id])}" maxlength="300"></label></div>`).join('')}</div>`:''}
+   ${sub('包装与重量',packaging,'packing')}${sub('生产与报关信息',declaration,'declaration')}
+  </div>
+ </div>`;
+}
+const expanded=new Set();
+function goodsForm(){
+ const {columns,items}=data().goods;
+ return `<form class="custom" id="addColumn">
+  <div class="inline"><input name="column" placeholder="例如 pcs/box" aria-label="自定义商品列" maxlength="40" required><button type="submit" class="soft">${ic('Plus',15)} 自定义字段</button></div>
+  ${columns.length?`<div class="chips">${columns.map((col,i)=>`<span><button type="button" data-do="renameCol" data-val="${i}" title="重命名">${esc(col.name)}</button>${btn('removeCol','X','','','删除自定义列',i)}</span>`).join('')}</div>`:''}
+ </form>
+ ${items.map(itemCard).join('')}
+ ${btn('addItem','Plus','添加商品','add')}
+ <div id="amount"></div>`;
+}
+function groupContents(g){
+ if(g==='file')return fileForm();
+ if(g==='goods')return goodsForm();
+ if(g==='trade')return formGrid('trade')+
+  `<label class="tick"><input type="checkbox" data-path="trade.include" ${data().trade.include?'checked':''}> 将运费、保费和杂费计入交易总额</label>
+   <p class="hint">未勾选时，三项费用仅用于报关。折扣始终从总额扣除，金额均使用文件币种。</p>`;
+ if(g==='customs')return `<p class="hint">出口日期、指运港及运抵国留空时会引用签发日期、目的港和买方国家。商品编码等按商品填写。</p>${formGrid(g)}`;
+ return formGrid(g);
+}
+function groupHTML(g){
+ const [,title,icon]=groups[g],isOpen=!folded.has(g);
+ return `<section id="group-${g}" class="group ${isOpen?'':'folded'}">
+  <div class="groupTitle">
+   <button class="groupName" type="button" data-do="fold" data-val="${g}" aria-expanded="${isOpen}">${ic(icon,17)}${title}</button>
+   ${btn('reuse','Bookmark',g==='seller'?'常用卖方':'复用','reuse','保存或载入常用资料',g)}
+   ${btn('fold','ChevronDown','','icon-only caret',isOpen?'收起':'展开',g)}
+  </div>
+  <div class="groupBody">${groupContents(g)}</div>
+ </section>`;
+}
+function renderPanel(){
+ $('#panelTop').innerHTML=`<div class="panelHeading">${ic('Layers',20)}<h1>共享数据录入</h1>${btn('togglePanel','PanelLeftClose','','icon-only','收起录入区')}</div>
+  <nav id="sections" aria-label="录入分组">${Object.keys(groups).map(g=>btn('section','',groups[g][0],g===section?'active':'',groups[g][1],g)).join('')}</nav>`;
+ $('#editor').innerHTML=Object.keys(groups).map(groupHTML).join('');
+ showAmount();
+}
+function renderGroup(g){
+ $('#group-'+g).outerHTML=groupHTML(g);
+ if(g==='goods')showAmount();
+}
+function showAmount(){
+ if(!$('#amount'))return;
+ const d=viewData(data(),state.hidden),amounts=totals(d);
+ $('#amount').innerHTML=`<span>交易总额</span><strong>${esc(d.file.currency)} ${money(amounts.amount)}</strong>`;
+ amounts.parts.forEach((v,i)=>{const sub=$('#sub-'+i);if(sub)sub.textContent=money(v/100)});
+}
+function markSection(g){
+ section=g;
+ $$('#sections button').forEach(el=>el.classList.toggle('active',el.dataset.val===g));
+}
+function jump(g,target,focus=false){
+ document.body.classList.remove('no-panel','only-preview','immersive');
+ folded.delete(g);const area=$('#group-'+g);
+ area.classList.remove('folded');area.querySelector('button').setAttribute('aria-expanded','true');
+ area.querySelector('.caret').title='收起';
+ markSection(g);
+ const e=$('#editor'),y=(target?$(target):area)||area;
+ e.scrollTop+=y.getBoundingClientRect().top-e.getBoundingClientRect().top-12;
+ if(focus)y.querySelector('input:not([type=file]),textarea')?.focus({preventScroll:true});
+}
+function fold(g){
+ const el=$('#group-'+g);
+ if(folded.has(g))folded.delete(g);else folded.add(g);
+ el.classList.toggle('folded',folded.has(g));
+ el.querySelector('button').setAttribute('aria-expanded',!folded.has(g));
+ el.querySelector('.caret').title=folded.has(g)?'展开':'收起';
+}
+async function setImage(file,path){
+ if(!file)return;
+ if(!['image/png','image/jpeg','image/webp'].includes(file.type))return notify('请使用 PNG、JPG 或 WebP 图片',true);
+ try{
+  const owner=data(),parent=readPath(path.split('.').slice(0,-1).join('.'));
+  const bitmap=await createImageBitmap(file);
+  const c=document.createElement('canvas'),s=Math.min(1,640/Math.max(bitmap.width,bitmap.height));
+  c.width=Math.max(1,Math.round(bitmap.width*s));c.height=Math.max(1,Math.round(bitmap.height*s));
+  c.getContext('2d').drawImage(bitmap,0,0,c.width,c.height);bitmap.close();
+  if(owner!==data()||!parent)return;
+  parent[path.split('.').at(-1)]=c.toDataURL('image/png');
+  changed(path.split('.')[0]);
+ }catch{notify('图片无法读取，请重新选择',true)}
+}
+function formListeners(){
+ const editor=$('#editor');
+ editor.addEventListener('input',e=>{
+  const el=e.target,path=el.dataset.path;
+  if(!path||el.type==='file')return;
+  if(el.type==='number'&&!el.validity.valid){
+   el.reportValidity();return;
+  }
+  writePath(path,el.type==='checkbox'?el.checked:el.value);
+  if(path==='file.forever'&&$('#f-file-valid'))$('#f-file-valid').disabled=el.checked;
+  changed();
+ });
+ editor.addEventListener('change',e=>{
+  const el=e.target;
+  if(el.type==='file'){setImage(el.files[0],el.dataset.path);el.value=''}
+  if(el.type==='number'&&!el.validity.valid){
+   el.value=readPath(el.dataset.path);
+   notify('已恢复原值，请使用有效的非负数，件数须为整数',true);
+  }
+ });
+ editor.addEventListener('toggle',e=>{
+  const id=e.target.dataset.part;
+  if(id)e.target.open?expanded.add(id):expanded.delete(id);
+ },true);
+ editor.addEventListener('submit',e=>{
+  e.preventDefault();
+  const el=e.target.elements.column,name=el.value.trim();
+  if(!name||data().goods.columns.some(c=>c.name.toLowerCase()===name.toLowerCase()))return notify('请填写不重复的字段名',true);
+  const id=uid();
+  data().goods.columns.push({name,id});
+  data().goods.items.forEach(p=>p.custom[id]='');
+  changed('goods');notify('已添加商品列 '+name);
+ });
+ for(const type of ['dragover','dragleave','drop'])editor.addEventListener(type,e=>{
+  e.preventDefault();
+  const place=e.target.closest('[data-drop]');if(!place)return;
+  place.classList.toggle('drag',type==='dragover');
+  if(type==='drop')setImage(e.dataTransfer.files[0],place.dataset.drop);
+ });
+ editor.addEventListener('scroll',()=>{
+  const top=editor.getBoundingClientRect().top;
+  const first=$$('.group').filter(el=>el.getBoundingClientRect().top<=top+32).at(-1);
+  if(first&&editor.scrollTop+editor.clientHeight<editor.scrollHeight-4)markSection(first.id.slice(6));
+ });
+}
+async function formAction(action,key,el){
+ const d=data(),{items,columns}=d.goods,i=+key,p=items[i];
+ switch(action){
+  case 'section':jump(key);break;
+  case 'fold':fold(key);break;
+  case 'removeImage':writePath(key,'');changed(key.split('.')[0]);break;
+  case 'number':{
+   const base=d.file.base.trim().replace(/^(QT|PI|SC|CI|PL)[-_]/i,'');
+   if(!base)return notify('请先输入统一编号',true);
+   Object.assign(d.file,nums(base),{base});changed('file');notify('已更新四个编号，装箱单共用商业发票编号');break;
+  }
+  case 'addExtra':d.file.extras.push({name:'',value:''});changed('file');$$('.extra input').at(-2).focus();break;
+  case 'removeExtra':d.file.extras.splice(i,1);changed('file');break;
+  case 'removeCol':
+   if(items.some(p=>p.custom[columns[i].id])&&!await ask('删除自定义列',`将同时删除全部商品的「${columns[i].name}」内容。`,'删除',true))return;
+   items.forEach(p=>delete p.custom[columns[i].id]);columns.splice(i,1);changed('goods');break;
+  case 'renameCol':{
+   const name=await inputName('修改字段名',columns[i].name,'字段名');
+   if(!name)return;
+   if(columns.some((c,j)=>i!==j&&c.name.toLowerCase()===name.toLowerCase()))return notify('字段名已存在',true);
+   columns[i].name=name;changed('goods');break;
+  }
+  case 'foldItem':{
+   compactCards.has(i)?compactCards.delete(i):compactCards.add(i);
+   const item=$('#item-'+i);item.querySelector('.itemBody').hidden=compactCards.has(i);el.classList.toggle('closed',compactCards.has(i));break;
+  }
+  case 'itemMenu':popup(el,btn('copyItem','Copy','复制商品','','',i)+(i?btn('upItem','ArrowUp','上移','','',i):'')+(i<items.length-1?btn('downItem','ArrowDown','下移','','',i):'')+btn('deleteItem','Trash2','删除商品','red','',i));break;
+  case 'addItem':case 'deleteItem':case 'upItem':case 'downItem':case 'copyItem':{
+   let dest=i;
+   if(action==='addItem')dest=items.push(product())-1;
+   else if(action==='copyItem'){dest=i+1;items.splice(dest,0,copy(p))}
+   else if(action==='deleteItem'){
+    if(!await ask('删除商品',items.length===1?'仅剩一行，删除后将保留空白行。':`删除「${p.name||'商品 '+(i+1)}」及其包装资料？`,'删除',true))return;
+    items.splice(i,1);if(!items.length)items.push(product());dest=Math.min(i,items.length-1);
+   }else{dest=i+(action==='upItem'?-1:1);[items[i],items[dest]]=[items[dest],items[i]]}
+   compactCards.clear();expanded.clear();
+   changed('goods');jump('goods','#item-'+dest,action==='addItem');break;
+  }
+  case 'calcVolume':{
+   const dims=p.dim.toLowerCase().replace(/cm/g,'').trim().split(/\s*[x×*＊]\s*|\s+/);
+   if(dims.length!==3||!dims.every(a=>num(a)>0)||!num(p.packages))return notify('请先输入箱数及长 × 宽 × 高，例如 60 × 40 × 35',true);
+   p.volume=String(+((dims.reduce((a,b)=>a*num(b),1)*num(p.packages))/1e6).toFixed(6));changed('goods');notify('已更新总体积');break;
+  }
+ }
+}
+
+</script>
+<script>
+'use strict';
+let drawerMode='files',memoryGroup='buyer',findText='';
+function showDialog(mode,title,icon,body,foot='',side='right'){
+ drawerMode=mode;
+ const el=$('#drawer');
+ el.className=side+' '+mode;
+ el.innerHTML=`<div class="modalHead"><h2 id="modalTitle">${ic(icon,20)}${esc(title)}</h2>${btn('close','X','','icon-only','关闭')}</div>
+  <div class="modalBody">${body}</div>${foot?`<div class="modalFoot">${foot}</div>`:''}`;
+ if(!el.open)el.showModal();
+}
+function request(title,html,ok,danger,parse){
+ const el=$('#prompt');
+ el.innerHTML=`<form><h2 id="promptTitle">${esc(title)}</h2>${html}<div class="modalFoot"><button type="button" class="secondary" id="cancelPrompt">取消</button><button type="submit" class="${danger?'danger':'primary'}">${esc(ok)}</button></div></form>`;
+ return new Promise(resolve=>{
+  let result=false;
+  el.onclose=()=>resolve(result);
+  el.querySelector('form').onsubmit=e=>{
+   e.preventDefault();result=parse?parse(new FormData(e.target)):true;
+   if(result)el.close();
+  };
+  $('#cancelPrompt').onclick=()=>el.close();el.showModal();
+  const input=el.querySelector('input');if(input)input.select();
+ });
+}
+const ask=(title,text,ok='确定',danger=false)=>request(title,`<p>${esc(text)}</p>`,ok,danger);
+function nameInput(value,label){
+ return `<div class="field"><label for="nameInput">${esc(label)}</label><input id="nameInput" required maxlength="100" name="name" value="${esc(value)}" pattern=".*\\S.*" autofocus></div>`;
+}
+const inputName=(title,value,label='名称')=>request(title,nameInput(value,label),'保存',false,f=>f.get('name').trim());
+function getBase(){
+ const year=day().slice(0,4);let seq=1;
+ const taken=new Set(state.files.map(f=>f.data.file.base));
+ while(taken.has(year+'-'+String(seq).padStart(3,'0')))seq++;
+ return year+'-'+String(seq).padStart(3,'0');
+}
+async function createFile(duplicate){
+ const orig=state.files.find(f=>f.id===duplicate),base=getBase();
+ const options=await request(orig?'复制文件':'新建文件',
+  nameInput(orig?orig.name+' - 副本':'订单 '+base,'文件名称')+
+  (orig?`<label class="tick"><input type="checkbox" name="renew" checked>重新生成单据编号和日期</label>`:
+  `<label class="tick"><input type="checkbox" name="seller">沿用当前卖方资料</label><p class="hint">新文件将使用编号 ${base}，其他订单资料留空。</p>`),
+  orig?'复制并打开':'创建并打开',false,form=>Object.fromEntries(form));
+ if(!options)return;
+ const d=orig?copy(orig.data):newData(base,options.seller?data().seller:null);
+ if(options.renew){
+  Object.assign(d.file,{base,...nums(base),date:day(),valid:day(30)});
+  d.customs.date='';
+ }
+ const id=uid();
+ state.files.unshift({id,name:options.name.trim(),updated:Date.now(),data:d});
+ docId=state.settings.first;switchFile(id);
+ document.body.classList.remove('only-preview','no-panel');
+ notify('已打开新文件');
+}
+function fileRow(entry){
+ const active=state.active===entry.id;
+ const hint=joinText([entry.data.file.base,entry.data.buyer.name],' · ');
+ return `<div class="entry ${active?'selected':''}">
+  <button type="button" class="record" data-do="open" data-val="${entry.id}">
+   <strong>${esc(entry.name)}${active?'<small>当前</small>':''}</strong>
+   <span>${esc(hint||'空白订单')}</span><span>${esc(new Date(entry.updated).toLocaleString('zh-CN',{hour12:false}))}</span></button>
+  <div class="entryActions">${btn('rename','Pencil','','icon-only','重命名',entry.id)}${btn('duplicate','Copy','','icon-only','复制文件',entry.id)}${state.files.length>1?btn('delete','Trash2','','icon-only','删除文件',entry.id):''}</div></div>`;
+}
+function memoryRow(item){
+ return `<div class="entry"><button type="button" class="record" data-do="loadMemory" data-val="${item.id}"><strong>${esc(item.name)}</strong></button>
+  <div class="entryActions">${btn('loadMemory','', '载入','link','',item.id)}${btn('replaceMemory','Save','','icon-only','用当前资料更新',item.id)}${btn('removeMemory','Trash2','','icon-only','删除记忆',item.id)}</div></div>`;
+}
+function fileRows(){
+ const list=state.files.filter(f=>[f.name,f.data.buyer.name,f.data.file.base,f.data.file.ci,f.data.file.qt,f.data.file.pi,f.data.file.sc].join(' ').toLowerCase().includes(findText.toLowerCase()));
+ return list.map(fileRow).join('')||`<p class="empty">没有匹配的文件</p>`;
+}
+function openFiles(mode='files',g=memoryGroup){
+ memoryGroup=g;
+ const files=mode==='files';
+ const tabs=`<div class="tabs">${btn('files','Files','我的文件',files?'chosen':'')}${btn('memories','Bookmark','常用资料',files?'':'chosen')}</div>`;
+ const records=state.memories.filter(e=>e.key===g);
+ const body=files?
+  `<div class="actionBar"><input id="searchFiles" placeholder="搜索文件名、买方或编号" aria-label="搜索文件" value="${esc(findText)}">${btn('new','Plus','新建文件','primary')}</div>
+   <div id="entries">${fileRows()}</div>
+   <p class="hint">每个文件包含一整套六份单据。资料自动保存在本机当前浏览器中，换设备或清理浏览器前请先备份。</p>`:
+  `<div class="field"><label for="reuseSelect">资料类别</label><select id="reuseSelect">${Object.keys(groups).map(k=>`<option value="${k}" ${g===k?'selected':''}>${groups[k][1]}</option>`).join('')}</select></div>
+   <div class="splitLine"><h3>已保存的${groups[g][1]}</h3>${btn('saveMemory','BookmarkPlus','保存当前资料','soft')}</div>
+   <div id="entries">${records.map(memoryRow).join('')||'<p class="empty">还没有保存过这类资料</p>'}</div>
+   <p class="hint">保存的是当前文件的「${groups[g][1]}」。载入只会替换这一组，其他资料保持原样。</p>`;
+ showDialog(mode,'文件与记忆','FolderOpen',tabs+body,btn('backup','Download','备份全部','secondary')+btn('import','FileUp','导入备份','secondary'),'left');
+}
+function fieldSettings(){
+ const content=Object.entries(fields).map(([g,defs])=>{
+  const checks=defs.filter(([k])=>!requiredFields.includes(g+'.'+k));
+  return `<section class="choices"><h3>${groups[g][1]}</h3><div class="options">
+  ${checks.map(([k,label])=>`<label class="tick"><input type="checkbox" data-field="${g}.${k}" ${isVisible(g,k)?'checked':''}>${esc(label.split('（留空')[0])}</label>`).join('')}</div></section>`;
+ }).join('');
+ showDialog('fields','字段配置','SlidersHorizontal','<p class="note">勾选需要使用的字段。隐藏后，所有文件的录入、预览与导出都会略过该字段，已填内容会保留。</p>'+content,
+  btn('resetFields','RotateCcw','显示全部','link')+'<i></i>'+btn('close','Check','完成','primary'));
+}
+function appearance(){
+ const s=state.settings;
+ const select=(key,label,options)=>`<div class="field"><label for="s-${key}">${label}</label><select id="s-${key}" data-setting="${key}">${options.map(([k,v])=>`<option value="${k}" ${s[key]===k?'selected':''}>${v}</option>`).join('')}</select></div>`;
+ const yesNo=(key,label)=>`<label class="tick"><input type="checkbox" data-setting="${key}" ${s[key]?'checked':''}>${label}</label>`;
+ showDialog('appearance','外观设置','Palette',`<h3>单据模板</h3><p class="hint">模板颜色、排版和字号同步应用于预览、PDF 和 Excel。</p>
+  <div class="swatches">${Object.entries(themes).map(([key,[label,color]])=>`<button data-do="theme" data-val="${key}" class="swatch ${s.theme===key?'on':''}"><i style="background:${color}"></i>${label}${ic('Check',16)}</button>`).join('')}</div>
+  <div class="grid">${select('style','模板风格',[['modern','现代商务'],['classic','经典衬线'],['compact','紧凑排版']])}${select('font','单据字号',[90,95,100,105,110,120].map(v=>[v,v+'%']))}</div>
+  <hr><h3>工作台</h3>
+  ${select('first','默认打开的单据',docs)}
+  ${select('width','录入区宽度',[['narrow','紧凑'],['normal','标准'],['wide','宽版']])}
+  ${yesNo('grid','预览时显示 Excel 行号和列标')}
+  ${yesNo('remember','优先恢复上次打开的单据')}`,
+  btn('resetTheme','RotateCcw','恢复默认设置','link')+'<i></i>'+btn('close','Check','完成','primary'));
+}
+function helpDialog(){
+ const paragraphs=[
+  ['从一份订单开始','首次打开的是虚构示例。点击「新建文件」开始空白订单，或在「文件与记忆」复制已有订单，换上自己的公司、商品及银行信息。'],
+  ['录入与联动','七组资料供六份单据共用。点击右侧表格中的行可返回对应的录入分组。统一编号会生成 QT、PI、SC、CI 四个编号，装箱单与商业发票共用 CI 编号。'],
+  ['商品与装箱','每行商品的毛重、净重和体积均为该行合计。尺寸以厘米填写，可按长 × 宽 × 高和箱数计算总体积。自定义商品列会随报价单、形式发票、合同、商业发票和装箱单导出。'],
+  ['金额与费用','每行货款按数量乘单价，四舍五入到两位小数，再汇总。变更币种不会换算金额。运费、保费和杂费是否计入总额可在贸易与运输中选择。'],
+  ['复用与备份','点击分组右侧的书签保存常用资料，下次可按组载入。自动保存只在本机当前浏览器可用。完整备份含买卖双方、银行和图片等资料，请妥善保管。'],
+  ['导出单据','点击 PDF 或 XLSX 旁的下拉箭头，可以选单张、发票和装箱单组合或全部六张。Excel 金额公式可随数量和单价重新计算。报关资料仅为草稿，导出前请核对各项内容。']
+ ];
+ showDialog('help','使用帮助','CircleHelp',paragraphs.map(([heading,body])=>`<section><h3>${heading}</h3><p>${body}</p></section>`).join(''),btn('check','ListChecks','检查当前资料','secondary')+btn('close','','知道了','primary'));
+}
+function checks(){
+ const d=viewData(data(),state.hidden),problems=[];
+ const issue=(g,text)=>problems.push([g,text]);
+ for(const path of requiredFields){
+  const [g,k]=path.split('.');
+  if(g==='goods')continue;
+  if(!String(d[g][k]).trim())issue(g,`请填写${groups[g][0]}${fields[g].find(a=>a[0]===k)[1]}`);
+ }
+ if(!d.file.forever&&d.file.valid&&d.file.valid<d.file.date)issue('file','报价有效期早于签发日期');
+ if(!d.file.forever&&d.file.valid&&d.file.valid<day())issue('file','报价有效期已过');
+ if(state.files.some(f=>f!==current()&&f.data.file.base===d.file.base&&d.file.base))issue('file','统一编号与其他文件重复');
+ const missing=(g,k,v)=>isVisible(g,k)&&!String(v??'').trim();
+ d.goods.items.forEach((p,i)=>{
+  const add=msg=>issue('goods',`商品 ${i+1} · ${msg}`);
+  if(!p.name.trim())add('请填写商品名称');
+  if(num(p.qty)<=0||num(p.price)<=0||!p.unit.trim())add('请核对数量、单位和单价');
+  if(p.net&&p.gross&&num(p.net)>num(p.gross))add('净重大于毛重');
+  if(['net','gross','packages','volume'].some(k=>missing('goods',k,p[k])))add('装箱件数、重量或体积缺失');
+  if(missing('goods','hs',p.hs))add('缺少 HS 编码');
+ });
+ if(totals(d).amount<0)issue('trade','折扣大于货款和费用之和');
+ for(const [g,k,label] of [['trade','term','贸易术语'],['trade','payment','付款条款'],['trade','from','起运港'],['trade','to','目的港'],['bank','beneficiary','收款人'],['bank','account','收款账号'],['bank','name','开户行'],['customs','port','出境关别'],['customs','bill','提运单号']]){
+  if(missing(g,k,d[g][k]))issue(g,'尚未填写'+label);
+ }
+ showDialog('check','导出前检查','ListChecks',`<p class="note">检查六份单据中的常见遗漏和数值关系。请结合本笔交易逐项核实。</p><h3>${problems.length?problems.length+' 条提示':'基础检查通过'}</h3>
+ <div class="issues">${problems.map(([g,msg])=>btn('fix','CircleAlert',msg,'','',g)).join('')}</div>`,btn('close','','返回工作台','primary'));
+}
+function backup(){
+ download(new Blob([JSON.stringify(state)],{type:'application/json'}),'TradeDocs_备份_'+day()+'.json');
+ notify('已生成本地备份，请妥善保管');
+}
+function validateBackup(x){
+ const fail=()=>{throw new Error('备份格式不正确，未修改工作台')};
+ const checkId=id=>{if(typeof id!=='string'||!/^[a-z0-9]+$/i.test(id))fail()};
+ const str=v=>{if(typeof v!=='string')fail()};
+ const okImage=v=>{if(v&&!/^data:image\/png;base64,[\w+/]+=*$/.test(v))fail()};
+ function group(g,v){
+  if(!Object.hasOwn(groups,g)||!v)fail();
+  if(g==='goods'){
+   if(!Array.isArray(v.items)||!v.items.length||!Array.isArray(v.columns))fail();
+   for(const a of v.columns){checkId(a.id);str(a.name)}
+   for(const p of v.items){
+    for(const [key] of fields.goods)str(p[key]);
+    okImage(p.image);if(!p.custom||typeof p.custom!=='object')fail();
+    Object.values(p.custom).forEach(str);
+   }
+  }else{
+   for(const [key] of fields[g])str(v[key]);
+   if(g==='seller')okImage(v.logo);
+   if(g==='file'){
+    str(v.base);if(!Array.isArray(v.extras))fail();
+    for(const entry of v.extras){str(entry.name);str(entry.value)}
+   }
+  }
+ }
+ if(!x||x.version!==1||!Array.isArray(x.files)||!Array.isArray(x.memories)||!x.files.length)fail();
+ for(const f of x.files){
+  checkId(f.id);str(f.name);if(!Number.isFinite(f.updated))fail();
+  for(const g of Object.keys(groups))group(g,f.data[g]);
+ }
+ for(const m of x.memories){checkId(m.id);str(m.name);group(m.key,m.data)}
+ const s=x.settings,hasDoc=id=>docs.some(d=>d[0]===id);
+ if(!x.files.some(f=>f.id===x.active)||!hasDoc(x.last)||!hasDoc(s.first)||!Object.hasOwn(themes,s.theme)||
+   ![90,95,100,105,110,120].includes(s.font)||!['compact','classic','modern'].includes(s.style)||!['normal','narrow','wide'].includes(s.width))fail();
+ if(!Array.isArray(x.hidden))fail();
+ for(const key of x.hidden){const [g,k]=key.split('.');if(!Object.hasOwn(groups,g)||!fields[g].some(a=>a[0]===k)||requiredFields.includes(key)||key!==g+'.'+k)fail()}
+}
+async function importBackup(file){
+ if(!file)return;
+ try{
+  const x=JSON.parse(await file.text());validateBackup(x);
+  for(const f of x.files)for(const d of docs)makeSheet(d[0],f.data,x.settings,x.hidden);
+  if(!await ask('恢复整份备份',`备份有 ${x.files.length} 个文件、${x.memories.length} 条常用资料。恢复会替换本机工作台全部内容，包括外观和字段设置。`,'替换并恢复',true))return;
+  clearTimeout(pending);dirty=false;
+  await tradeStore.save(x);state=x;saveError='';
+  document.body.dataset.width=x.settings.width;
+  docId=x.settings.remember?x.last:x.settings.first;switchFile(x.active);notify('已恢复备份');
+ }catch(e){notify('导入失败，'+e.message,true)}
+}
+function settingsUpdate(){
+ document.body.dataset.width=state.settings.width;
+ updatePreview();save();
+}
+function dialogListeners(){
+ $('#importData').onchange=e=>{importBackup(e.target.files[0]);e.target.value=''};
+ const el=$('#drawer');
+ el.onclick=e=>{
+  if(e.target!==el)return;
+  const r=el.getBoundingClientRect();
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)el.close();
+ };
+ el.oninput=e=>{
+  if(e.target.id==='searchFiles'){findText=e.target.value;$('#entries').innerHTML=fileRows()}
+ };
+ el.onchange=e=>{
+  const input=e.target,{field,setting}=input.dataset;
+  if(input.id==='reuseSelect')openFiles('memories',input.value);
+  if(field){
+   if(input.checked)state.hidden=state.hidden.filter(p=>p!==field);else state.hidden.push(field);
+   renderGroup(field.split('.')[0]);settingsUpdate();showAmount();
+  }
+  if(setting){
+   state.settings[setting]=input.type==='checkbox'?input.checked:setting==='font'?+input.value:input.value;
+   settingsUpdate();
+  }
+ };
+}
+async function dialogAction(action,val){
+ const drawer=$('#drawer'),file=state.files.find(f=>f.id===val),mem=state.memories.find(m=>m.id===val),g=memoryGroup;
+ switch(action){
+  case 'close':drawer.close();break;
+  case 'new':await createFile();break;
+  case 'files':findText='';openFiles();break;
+  case 'open':switchFile(val);break;
+  case 'duplicate':await createFile(val);break;
+  case 'rename':{
+   const name=await inputName('重命名文件',file.name,'文件名称');if(!name)break;
+   file.name=name;save();openFiles();break;
+  }
+  case 'delete':
+   if(state.files.length<2||!await ask('删除文件',`删除「${file.name}」下的全部六份单据？此操作无法撤销。`,'删除',true))break;
+   state.files=state.files.filter(f=>f!==file);
+   if(val===state.active)switchFile(state.files[0].id);else{save();openFiles()}break;
+  case 'reuse':openFiles('memories',val);break;
+  case 'memories':openFiles('memories');break;
+  case 'saveMemory':{
+   const v=data()[g],hint=(g==='goods'?v.items[0].name:g==='file'?v.base:g==='trade'?v.term:v.name)||groups[g][1];
+   const name=await inputName('保存'+groups[g][1],hint,'便于下次查找的名称');
+   if(!name)break;
+   const record=state.memories.find(m=>m.key===g&&m.name===name);
+   if(record){
+    if(!await ask('更新同名资料',`用当前文件的${groups[g][1]}覆盖「${name}」？`,'更新'))break;
+    record.data=copy(v);
+   }else state.memories.unshift({key:g,name,data:copy(v),id:uid()});
+   save();openFiles('memories');notify('已保存常用资料');break;
+  }
+  case 'loadMemory':
+   if(!await ask('载入'+groups[g][1],`用「${mem.name}」替换当前文件的${groups[g][1]}？其他分组会保留。`,'载入'))break;
+   data()[g]=copy(mem.data);
+   if(g==='goods'){compactCards.clear();expanded.clear()}
+   changed(g);drawer.close();jump(g);notify('已载入'+groups[g][1]);break;
+  case 'replaceMemory':
+   if(await ask('更新常用资料',`将当前${groups[g][1]}保存到「${mem.name}」？`,'更新')){
+    mem.data=copy(data()[g]);save();notify('已更新常用资料');
+   }break;
+  case 'removeMemory':
+   if(await ask('删除常用资料',`删除「${mem.name}」？已填入文件的内容会保留。`,'删除',true)){
+    state.memories=state.memories.filter(m=>m!==mem);save();openFiles('memories');
+   }break;
+  case 'fields':fieldSettings();break;
+  case 'resetFields':state.hidden=[];renderPanel();settingsUpdate();fieldSettings();break;
+  case 'appearance':appearance();break;
+  case 'theme':state.settings.theme=val;settingsUpdate();$$('.swatch').forEach(e=>e.classList.toggle('on',e.dataset.val===val));break;
+  case 'resetTheme':state.settings={...defaults};settingsUpdate();appearance();break;
+  case 'help':helpDialog();break;
+  case 'check':checks();break;
+  case 'fix':drawer.close();focusMode(false);jump(val);break;
+  case 'backup':backup();break;
+  case 'import':$('#importData').click();break;
+  default:return false;
+ }
+ return true;
+}
+
+</script>
+<script>
+'use strict';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=v=>String(v??'').replace(/[<>"'&]/g,k=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[k]);
+const ic=(name,size=17)=>name?`<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" class="i" aria-hidden="true">${tradeIcons[name]}</svg>`:'';
+const btn=(action,icon,label,cls='',title='',value='')=>`<button type="button" data-do="${action}" data-val="${esc(value)}" class="${cls}" ${title?`title="${esc(title)}" aria-label="${esc(title)}"`:''}>${ic(icon)}${label?`<span>${esc(label)}</span>`:''}</button>`;
+let state,docId,previewSheet,zoom=100,pending,saveCount=0,saveError='',dirty=false,toastTimer,exporting=false;
+const current=()=>state.files.find(f=>f.id===state.active);
+const data=()=>current().data;
+function notify(msg,error=false){
+ const el=$('#toast');
+ el.innerHTML=ic(error?'CircleAlert':'CircleCheck',18)+`<span>${esc(msg)}</span>`;el.className=error?'error':'';
+ if(el.matches(':popover-open'))el.hidePopover();
+ el.showPopover();
+ clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.hidePopover(),error?5000:2500);
+}
+function popup(anchor,html){
+ const menu=$('#floatMenu');
+ if(menu.matches(':popover-open'))menu.hidePopover();
+ menu.innerHTML=html;menu.showPopover();
+ const r=anchor.getBoundingClientRect();
+ menu.style.left=Math.max(8,Math.min(innerWidth-menu.offsetWidth-8,r.right-menu.offsetWidth))+'px';
+ menu.style.top=(innerHeight-r.bottom>menu.offsetHeight+12?r.bottom+6:Math.max(6,r.top-menu.offsetHeight-6))+'px';
+}
+function status(){
+ const el=$('#fileStatus');if(!el)return;
+ const msg=saveError?'未保存':dirty||saveCount?'保存中':'已自动保存';
+ el.innerHTML=`<button type="button" data-do="files" class="activeFile" title="${esc(current().name)}">${ic('FolderOpen',16)}<span>${esc(current().name)}</span>${ic('ChevronDown',13)}</button><span class="status ${saveError?'failure':''}" role="status">${ic(saveError?'CircleAlert':'CloudCheck',16)}${msg}</span>`;
+ $('#notice').innerHTML=saveError?`<div class="warn">${ic('CircleAlert')}${esc(saveError)}${btn('backup','Download','备份','link')}</div>`:
+  docId==='cd'?`<div class="warn">${ic('CircleAlert')}仅供内部审核，未向海关申报。${btn('check','ListChecks','检查资料','link')}</div>`:'';
+}
+async function flush(){
+ clearTimeout(pending);if(!dirty)return;
+ dirty=false;saveCount++;
+ try{await tradeStore.save(state);saveError=''}
+ catch(e){saveError=e.message}
+ finally{saveCount--;status()}
+}
+function save(edit=false,now=false){
+ if(edit)current().updated=Date.now();
+ if(!dirty){dirty=true;status()}
+ clearTimeout(pending);
+ if(now)flush();else pending=setTimeout(flush,130);
+}
+function changed(g){
+ if(g)renderGroup(g);
+ showAmount();updatePreview();save(true);
+}
+function resetEditor(){
+ compactCards.clear();expanded.clear();folded=new Set(['trade','bank','customs']);section='seller';
+ renderPanel();$('#editor').scrollTop=0;
+}
+function switchFile(id){
+ state.active=id;$('#drawer').close();resetEditor();renderNav();selectDoc(docId);save(false,true);
+}
+function renderNav(){
+ $('#actions').innerHTML=btn('files','FolderOpen','文件与记忆','nav-action')+btn('fields','SlidersHorizontal','字段配置','nav-action')+
+ btn('appearance','Palette','外观设置','nav-action')+btn('help','CircleHelp','','icon-only','使用帮助')+'<em></em>'+btn('new','Plus','新建文件','primary')+btn('mainMenu','Menu','','icon-only','更多功能');
+ $('#documents').innerHTML=docs.map(([id,label,,icon])=>btn('doc',icon,label,id===docId?'active':'','',id)).join('');
+ $('#mobile').innerHTML=btn('editMode','SquarePen','数据录入')+btn('previewMode','Eye','单据预览');
+ status();
+}
+function renderToolbar(){
+ const title=docs.find(d=>d[0]===docId);
+ const paired=['ci','pl'].includes(docId);
+ $('#toolbar').innerHTML=`
+ <div class="previewTitle">${btn('togglePanel','PanelLeftOpen','','icon-only','展开录入区')}<b>${esc(title[2])}</b><span class="live"><i></i>实时预览</span></div>
+ <div class="tools"><div class="zoom">${btn('zoom','','−','','缩小',-10)}<button data-do="fit" title="恢复适合窗口" id="scale">${zoom}%</button>${btn('zoom','','+','','放大',10)}
+ <em></em>${btn('full','Maximize','','icon-only','专注预览')}</div>
+ <div class="split">${btn('export','FileDown','导出 PDF','primary','','pdf')}${btn('pdfMenu','ChevronDown','','primary','更多 PDF 选项')}</div>
+ <div class="split green">${btn('export','FileSpreadsheet',paired?'导出 CI+PL XLSX':'导出 XLSX','primary','','xlsx')}${btn('xlsxMenu','ChevronDown','','primary','更多 Excel 选项')}</div></div>`;
+ syncToolbar();
+}
+function syncToolbar(){
+ const full=document.body.classList.contains('immersive'),b=$('[data-do="full"]');
+ b.innerHTML=ic(full?'Minimize':'Maximize');b.title=full?'退出专注预览 (Esc)':'专注预览';
+ $$('.zoom [data-do=zoom]').forEach(el=>el.disabled=+el.dataset.val>0?zoom>=250:zoom<=50);
+ $('#scale').textContent=zoom+'%';
+ $$('.split button').forEach(el=>el.disabled=exporting);
+}
+function selectDoc(id){
+ state.last=docId=id;
+ $$('#documents button').forEach(el=>{el.setAttribute('aria-current',el.dataset.val===id?'page':'false');el.classList.toggle('active',el.dataset.val===id)});
+ renderToolbar();updatePreview();status();
+ $('#stage').scrollTo(0,0);
+}
+function renderCell(c,h){
+ const st=[`text-align:${c.align||'left'}`,`padding:0 ${c.padding}px`,`font-size:${c.size}px`,`color:${c.color||'#1d2b40'}`,`background:${c.bg||'#fff'}`,c.bold?'font-weight:700':''];
+ const edit=c.target?`data-do="locate" data-val="${c.target}" title="编辑${groups[c.target][1]}"`:'';
+ return `<td ${edit} colspan="${c.span||1}" class="b-${c.border||'grid'}" style="${st.join(';')}">${c.image?`<img alt="单据图片" height="${h-8}" src="${esc(c.image)}">`:esc(c.text)}</td>`;
+}
+function updatePreview(){
+ const settings=state.settings;
+ previewSheet=makeSheet(docId,data(),settings,state.hidden);
+ const {rows,widths,accent,serif}=previewSheet;
+ const gutter=settings.grid?38:0;
+ const gridW=widths.reduce((x,v)=>x+v)+gutter;
+ const w=gridW+68;
+ const paper=$('#paper');
+ paper.style.cssText=`width:${w}px;min-height:${Math.round(w*(previewSheet.landscape?.707:1.414))}px;--accent:${accent}`;
+ paper.innerHTML=`<table class="sheet ${serif?'serif':''}" style="width:${gridW}px" aria-label="${previewSheet.name}">
+  <colgroup>${gutter?`<col style="width:${gutter}px">`:''}${widths.map(v=>`<col style="width:${v}px">`).join('')}</colgroup>
+  ${gutter?`<thead><tr><th class="corner"></th>${widths.map((v,i)=>`<th scope="col">${colName(i)}</th>`).join('')}</tr></thead>`:''}
+  <tbody>${rows.map((r,i)=>`<tr style="height:${r.height}px" data-do="locate" data-val="${r.group}" data-item="${r.itemIndex??''}" title="编辑${groups[r.group][1]}">${gutter?`<th scope="row">${i+1}</th>`:''}${r.cells.map(c=>renderCell(c,r.height)).join('')}</tr>`).join('')}</tbody></table>`;
+ scalePaper();
+}
+function scalePaper(){
+ const stage=$('#stage'),paper=$('#paper');
+ if(!paper.offsetWidth)return;
+ const space=$('#sheetSpace');
+ const padding=parseFloat(getComputedStyle(stage).paddingLeft);
+ const available=stage.clientWidth-2*padding;
+ const fit=Math.min(Math.max(available,innerWidth<=760?0:620),1020)/paper.offsetWidth;
+ const scale=Math.max(.15,fit*zoom/100);
+ paper.style.transform='scale('+scale+')';
+ space.style.width=paper.offsetWidth*scale+'px';
+ space.style.height=paper.offsetHeight*scale+'px';
+}
+function setZoom(next){
+ zoom=Math.min(250,Math.max(50,next));
+ syncToolbar();scalePaper();
+}
+function download(blob,name){
+ const link=document.createElement('a');link.download=name.replace(/[\\/:*?"<>|\u0000-\u001f]/g,'-');
+ const url=link.href=URL.createObjectURL(blob);
+ document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+}
+function exportMenu(kind,el){
+ const ext=kind==='pdf'?'PDF':'XLSX';
+ const icon=ext==='PDF'?'FileDown':'FileSpreadsheet';
+ popup(el,btn('export',icon,'仅当前单据 · '+ext,'','',kind+'-single')+btn('export','Files','商业发票 + 装箱单','','',kind+'-pair')+btn('export','FileStack','全部六份单据','','',kind+'-all')+'<hr>'+btn('check','ListChecks','导出前检查'));
+}
+async function exportDoc(value){
+ if(exporting)return;
+ const [format,which]=value.split('-'),all=which==='all',pair=which==='pair'||(!which&&format==='xlsx'&&['ci','pl'].includes(docId));
+ const ids=all?docs.map(d=>d[0]):pair?['ci','pl']:[docId],d=data(),f=d.file;
+ if(totals(viewData(d,state.hidden)).amount<0&&!await ask('总额为负数','折扣金额大于货款和费用之和，请核对后再导出。','继续导出'))return;
+ exporting=true;syncToolbar();
+ try{
+  const sheets=ids.map(k=>makeSheet(k,d,state.settings,state.hidden));
+  const prefix=all?'六单合一':pair?'CI+PL':sheets[0].name.replaceAll(' ','_');
+  const code=all?f.base:pair||docId==='pl'?f.ci:docId==='cd'?f.sc:f[docId];
+  const file=joinText([prefix,code?.slice(0,72),f.date],'_')+'.'+format;
+  const blob=await (format==='pdf'?tradePdf(sheets):tradeXlsx(sheets));
+  download(blob,file);notify(`已生成 ${sheets.length} 份单据的 ${format.toUpperCase()} 文件`);
+ }catch(e){console.error(e);notify('导出失败，'+e.message,true)}
+ finally{exporting=false;syncToolbar()}
+}
+function focusMode(toggle){
+ document.body.classList.toggle('immersive',toggle);
+ syncToolbar();scalePaper();
+}
+async function dispatch(e){
+ const el=e.target.closest('[data-do]');
+ if(!el||el.disabled)return;
+ const {do:action,val}=el.dataset;
+ if(el.closest('#floatMenu'))$('#floatMenu').hidePopover();
+ switch(action){
+  case 'mainMenu':popup(el,btn('files','FolderOpen','文件与记忆')+btn('fields','SlidersHorizontal','字段配置')+btn('appearance','Palette','外观设置')+btn('help','CircleHelp','使用帮助')+btn('check','ListChecks','资料检查'));break;
+  case 'doc':selectDoc(val);if(innerWidth<=760)document.body.classList.add('only-preview');save();break;
+  case 'editMode':document.body.classList.remove('only-preview');break;
+  case 'previewMode':document.body.classList.add('only-preview');break;
+  case 'togglePanel':document.body.classList.toggle('no-panel');break;
+  case 'full':focusMode(!document.body.classList.contains('immersive'));break;
+  case 'locate':{
+   if(getSelection().toString())break;
+   focusMode(false);
+   if(!el.dataset.item){jump(val);break}
+   const i=+el.dataset.item,part=docId==='pl'?'packing':docId==='cd'?'declaration':null;
+   const id=i+'-'+part;
+   if(compactCards.has(i)){
+    compactCards.delete(i);renderGroup('goods');
+   }
+   const details=part&&$(`[data-part="${id}"]`);
+   if(details){details.open=true;expanded.add(id)}
+   jump('goods',details?`[data-part="${id}"]`:'#item-'+i);
+   break;
+  }
+  case 'zoom':setZoom(zoom+Number(val));break;
+  case 'fit':setZoom(100);break;
+  case 'pdfMenu':case 'xlsxMenu':exportMenu(action.split('Menu')[0],el);break;
+  case 'export':await exportDoc(val);break;
+  default:if(!await dialogAction(action,val,el))await formAction(action,val,el);
+ }
+}
+async function init(){
+ try{state=await tradeStore.load()}catch(e){saveError=e.message}
+ const fresh=!state;
+ if(!state)state=initialState();
+ document.body.dataset.width=state.settings.width;
+ docId=state.settings.remember?state.last:state.settings.first;
+ $('#toast').popover='manual';
+ renderNav();renderPanel();selectDoc(docId);
+ formListeners();dialogListeners();
+ document.addEventListener('click',e=>dispatch(e).catch(err=>{console.error(err);notify(err.message,true)}));
+ window.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&!$('dialog[open]')&&!$('#floatMenu').matches(':popover-open'))focusMode(false);
+  if(e.ctrlKey&&e.key.toLowerCase()==='s'){
+   e.preventDefault();save(true,true);if(!saveError)notify('已提交本地保存');
+  }
+ });
+ window.addEventListener('pagehide',flush);
+ window.addEventListener('beforeunload',e=>{if(dirty||saveCount||saveError){flush();e.preventDefault();e.returnValue=true}});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)flush()});
+ new ResizeObserver(scalePaper).observe($('#stage'));
+ if(fresh&&!saveError)save(false,true);
+}
+init().catch(err=>{console.error(err);$('#editor').textContent='无法打开工作台，请刷新重试。'+err.message});
+
+</script>
+</body>
+</html>
