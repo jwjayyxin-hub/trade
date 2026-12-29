@@ -1,0 +1,14 @@
+{
+  "name": "tradedocs-workbench",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TradeDocs 外贸六单合一工作台",
+  "scripts": {
+    "build": "node build.cjs",
+    "start": "node serve.cjs",
+    "test": "node build.cjs --check && node tests/server.cjs",
+    "test:ui": "node tests/workbench.cjs && node tests/files.cjs",
+    "test:exports": "node tests/exports.cjs"
+  },
+  "engines": { "node": ">=20" }
+}

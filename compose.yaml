@@ -1,0 +1,8 @@
+services:
+  tradedocs:
+    image: nginx:stable-alpine
+    ports:
+      - "127.0.0.1:4173:80"
+    volumes:
+      - ./docs/index.html:/usr/share/nginx/html/index.html:ro
+    restart: unless-stopped
