@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="description" content="TradeDocs 外贸六单合一工作台。一次录入，生成报价单、形式发票、销售合同、商业发票、装箱单和报关资料草稿。支持本地保存和 PDF、Excel 导出。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 42'%3E%3Cpath fill='%232253db' d='M1 10L32 2L40 7L34 32L14 40L5 35Z'/%3E%3Cpath fill='%23fff' d='M13 21L34 15L33 19L13 25ZM13 29L29 24L28 28L13 33Z'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TradeDocs · 外贸六单合一工作台</title>
+<link rel="stylesheet" href="workbench.css">
+</head>
+<body>
+<header id="top">
+  <div class="brand">
+    <svg viewBox="0 0 42 42" width="38" height="38" fill="none" aria-hidden="true">
+      <path d="M2 9.5 31 2l9 5-9 5.2-15.5 3.9-2.9 19L5 30z" fill="#204ed6"/>
+      <path d="M6 17 40 7l-6.1 24.7-19.5 7.4L6 34.8z" fill="#347aff"/>
+      <path d="m6 17 8 4.2.4 17.9L6 34.8z" fill="#1747ca"/>
+      <path d="m2 9.5 9.8 4.8L40 7l-11-5z" fill="#6ba6ff"/>
+      <path d="m14 21.3 20.5-6.7-.85 3.85-20 6.7zM14 28.5 29 23.3l-.9 3.9L14 32z" fill="white"/>
+    </svg>
+    <strong>Trade<span>Docs</span></strong>
+    <span class="subtitle">外贸单证工作台</span>
+  </div>
+  <div id="actions"></div>
+</header>
+<div id="navBar">
+  <nav id="documents" aria-label="单据类型"></nav>
+  <div id="fileStatus"></div>
+</div>
+<main id="workspace">
+  <aside id="panel" aria-label="共享数据录入">
+    <div id="panelTop"></div>
+    <div id="editor"></div>
+  </aside>
+  <section id="preview" aria-label="单据预览">
+    <div id="toolbar"></div>
+    <div id="notice"></div>
+    <div id="stage" tabindex="0"><div id="sheetSpace"><div id="paper"></div></div></div>
+  </section>
+</main>
+<div id="mobile"></div>
+<dialog id="drawer" aria-labelledby="modalTitle"></dialog>
+<dialog id="prompt" aria-labelledby="promptTitle"></dialog>
+<div id="floatMenu" popover="auto"></div>
+<div id="toast" role="status"></div>
+<input type="file" id="importData" accept="application/json,.json" hidden>
+<script src="icons.js"></script>
+<script src="model.js"></script>
+<script src="sheets.js"></script>
+<script src="storage.js"></script>
+<script src="xlsx.js"></script>
+<script src="pdf.js"></script>
+<script src="forms.js"></script>
+<script src="dialogs.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
