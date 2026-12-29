@@ -1,0 +1,96 @@
+// Offline smoke and interaction tests against the file the user actually opens.
+const {chromium}=require('playwright');
+const {pathToFileURL}=require('node:url');
+const path=require('node:path');
+const assert=require('node:assert/strict');
+const fs=require('node:fs/promises');
+const file=pathToFileURL(path.resolve(__dirname,'../docs/index.html')).href;
+(async()=>{
+ const browser=await chromium.launch({channel:'msedge',headless:true});
+ try {
+  const page=await browser.newPage({offline:true,viewport:{width:1280,height:800}});
+  const error=[];
+  page.on('pageerror',e=>error.push(e.message));
+  page.on('console',m=>{if(m.type()==='error')error.push(m.text())});
+  page.on('request',req=>{if(/^https?:/.test(req.url()))error.push(req.url())});
+  page.setDefaultTimeout(4500);
+  const el=sel=>page.locator(sel).first();
+  const act=(action,key)=>el(`[data-do="${action}"]${key==null?'':`[data-val="${key}"]`}`).click();
+  const set=(key,value)=>el(`[data-path="${key}"]`).fill(value);
+  const text=()=>el('.sheet').innerText();
+  const confirm=()=>el('#prompt button[type=submit]').click();
+  const section=g=>act('section',g);
+  const check=async token=>assert.ok((await text()).includes(token),'Missing in preview: '+token);
+  const button=async(kind,key)=>{
+   const [download]=await Promise.all([page.waitForEvent('download'),act('export',key)]);
+   assert.ok(download.suggestedFilename().endsWith('.'+kind));
+   const bytes=await fs.readFile(await download.path());
+   assert.equal(bytes.toString('ascii',0,2),kind==='pdf'?'%P':'PK');
+   assert.ok(bytes.length>1000);
+  };
+  await page.goto(file);
+  await el('.sheet').waitFor();
+  await check('7,950.00');
+  for(const [doc,title] of [['pi','PROFORMA INVOICE'],['sc','SALES CONTRACT'],['ci','COMMERCIAL INVOICE'],['pl','PACKING LIST'],['cd','报关资料草稿'],['qt','QUOTATION']]){
+   await act('doc',doc);await check(title);
+   if(doc==='cd'){await act('check');await el('.issues button').click();await el('#group-customs input').waitFor()}
+  }
+  await section('seller');await set('seller.name','Ocean Test Co.');await check('Ocean Test Co.');
+  const logo=await el('#group-seller img').getAttribute('src');
+  await act('removeImage','seller.logo');
+  assert.equal(await page.locator('.sheet img').count(),0);
+  await el('[data-path="seller.logo"]').setInputFiles({name:'logo.png',mimeType:'image/png',buffer:Buffer.from(logo.split(',')[1],'base64')});
+  await el('.sheet img').waitFor();
+  await section('file');await set('file.base','QT-AB509');await act('number');await check('QT-AB509');
+  await el('#group-file summary').click();await act('addExtra');
+  await set('file.extras.0.name','Season');await set('file.extras.0.value','Autumn');
+  await check('Autumn');
+  await el('[data-path="file.forever"]').check();await check('No expiry');
+  await section('buyer');await set('buyer.name','Ocean & Wave 客户');await check('Ocean & Wave 客户');
+  await section('goods');
+  await el('#addColumn input').fill('pcs/box');await el('#addColumn button[type=submit]').click();
+  await check('PCS/BOX');
+  await el('#item-0 [data-path*="custom"]').fill('12 per carton');
+  await check('12 per carton');
+  await set('goods.items.0.qty','30');await set('goods.items.0.price','0.15');await check('3,104.50');
+  await el('[data-part="0-packing"] summary').click();
+  await set('goods.items.0.dim','80x36x25');await act('calcVolume',0);
+  assert.equal(await el('[data-path="goods.items.0.volume"]').inputValue(),'0.72');
+  await act('itemMenu',0);await act('copyItem',0);await check('3,109.00');
+  await act('itemMenu',1);await act('downItem',1);
+  await act('itemMenu',2);await act('deleteItem',2);await confirm();
+  await act('addItem');await set('goods.items.2.name','Brass fittings');await set('goods.items.2.qty','9');await set('goods.items.2.price','0.10');await check('3,105.40');
+  await section('trade');await set('trade.freight','16.80');await el('[data-path="trade.include"]').check();await set('trade.discount','5.10');await check('3,117.10');
+  await act('fields');await el('[data-field="file.valid"]').uncheck();await el('[data-field="goods.remark"]').uncheck();await act('close');
+  assert.ok(!(await text()).includes('No expiry'));
+  assert.ok(!(await text()).includes('Neutral packing'));
+  await act('appearance');await act('theme','green');
+  await el('#s-style').selectOption('classic');await el('#s-width').selectOption('wide');
+  await el('[data-setting="grid"]').uncheck();await act('close');
+  assert.equal(await page.locator('.sheet thead').count(),0);
+  assert.equal(await el('.sheet.serif').count(),1);
+  await act('doc','ci');await check('CI-AB509');await check('3,117.10');
+  await button('xlsx','xlsx');
+  await act('doc','pl');await check('CI-AB509');await check('12 per carton');
+  await act('doc','pi');await check('PI-AB509');await check('3,117.10');
+  await act('doc','sc');await check('SC-AB509');await check('3,117.10');
+  await act('doc','cd');await check('SC-AB509');await check('Brass fittings');
+  await act('pdfMenu');await button('pdf','pdf-all');
+  await act('xlsxMenu');await button('xlsx','xlsx-all');
+  await page.getByText('已自动保存',{exact:true}).waitFor();
+  await page.reload();await el('.sheet').waitFor();await check('报关资料草稿');await check('Brass fittings');
+  await act('doc','qt');await check('3,117.10');
+  assert.ok(!(await text()).includes('No expiry'));
+  await act('fields');await act('resetFields');await act('close');await check('Neutral packing');await check('No expiry');
+  await act('appearance');await act('resetTheme');await act('close');
+  await act('zoom','10');assert.equal(await el('#scale').innerText(),'110%');await act('fit');
+  await act('full');assert.equal(await el('#panel').isVisible(),false);await page.keyboard.press('Escape');
+  assert.equal(await el('#panel').isVisible(),true);
+  await act('togglePanel');await el('#toolbar [data-do="togglePanel"]').click();
+  await page.setViewportSize({width:390,height:844});await act('previewMode');
+  await el('.sheet').waitFor();await act('editMode');
+  await act('mainMenu');await el('#floatMenu [data-do=help]').click();await act('close');
+  assert.deepEqual(error,[]);
+  console.log('Offline workbench interactions and actual downloads passed.');
+ }finally{await browser.close()}
+})().catch(err=>{console.error(err);process.exitCode=1});
